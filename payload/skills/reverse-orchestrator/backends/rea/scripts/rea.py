@@ -2,7 +2,6 @@
 """Restore and run a pinned REA release without changing agent configuration."""
 import argparse
 import base64
-import fcntl
 import hashlib
 import json
 import os
@@ -14,7 +13,7 @@ import tempfile
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = json.loads((ROOT / 'references/release.json').read_text())
+PIN = json.loads((ROOT / 'references/release.json').read_text(encoding='utf-8'))
 BASE = Path(os.environ.get('REA_DATA_ROOT') or
             Path(os.environ.get('XDG_DATA_HOME') or Path.home() / '.local/share') / 'rea-work').resolve()
 CACHE = BASE / PIN['version']
@@ -80,7 +79,7 @@ def runtime_present():
     if not ENTRY.is_file() or not marker.is_file():
         return False
     try:
-        data = json.loads(marker.read_text())
+        data = json.loads(marker.read_text(encoding='utf-8'))
         return (data['archive_sha256'] == PIN['sha256'] and
                 data['lock_sha256'] == sha(ROOT / 'assets/package-lock.json') and
                 data['entry_sha256'] == sha(ENTRY))
@@ -105,7 +104,8 @@ def environment():
 def install_android():
     node_path()
     env = environment()
-    java = Path(env['JAVA_HOME']) / 'bin/java' if env.get('JAVA_HOME') else None
+    java_name = 'bin/java.exe' if os.name == 'nt' else 'bin/java'
+    java = Path(env['JAVA_HOME']) / java_name if env.get('JAVA_HOME') else (Path(shutil.which('java')) if shutil.which('java') else None)
     if not java or not java.is_file():
         raise RuntimeError('JADX requires an existing full JDK; set JAVA_HOME')
     probe = subprocess.run([str(java), '--list-modules'], capture_output=True,
@@ -136,7 +136,13 @@ def install(android=False):
     node = node_path()
     BASE.mkdir(parents=True, exist_ok=True)
     with (BASE / '.install.lock').open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+        if os.name == 'posix':
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        elif os.name == 'nt':
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
         archive = checked_archive(download=True)
         if not runtime_present():
             npm = shutil.which('npm')
@@ -163,6 +169,23 @@ def install(android=False):
 
 def process_readiness(node):
     """Probe from Node, the actual REA host; never emulate ps or weaken ownership."""
+    if os.name == 'nt':
+        script = r'''
+const { execFile } = require('node:child_process');
+execFile('tasklist', ['/FI', 'PID eq ' + process.pid, '/FO', 'CSV', '/NH'],
+  {timeout: 5000}, (error, stdout, stderr) => {
+    const visible = !error && stdout.includes(String(process.pid));
+    console.log(JSON.stringify({ready: visible, detail: visible
+      ? 'Node process is visible in the Windows tasklist table'
+      : 'Cannot verify Node process via tasklist: ' + (stderr || error?.message || '')}));
+  });
+'''
+        try:
+            probe = subprocess.run([node, '-e', script], capture_output=True, text=True, timeout=10)
+            result = json.loads(probe.stdout)
+            return probe.returncode == 0 and result.get('ready') is True, result['detail']
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+            return False, 'Cannot verify Node process ownership: ' + str(exc)[:1200]
     if not sys.platform.startswith('linux'):
         return False, 'Owned subprocess readiness has not been verified on this host'
     script = r'''
@@ -199,7 +222,8 @@ def doctor():
     process_ready, process_detail = process_readiness(node)
     java_ready = False
     env = environment()
-    java = Path(env['JAVA_HOME']) / 'bin/java' if env.get('JAVA_HOME') else None
+    java_name = 'bin/java.exe' if os.name == 'nt' else 'bin/java'
+    java = Path(env['JAVA_HOME']) / java_name if env.get('JAVA_HOME') else (Path(shutil.which('java')) if shutil.which('java') else None)
     if java and java.is_file():
         probe = subprocess.run([str(java), '--list-modules'], capture_output=True, text=True, timeout=15)
         java_ready = probe.returncode == 0 and any(x.startswith('jdk.compiler@') for x in probe.stdout.splitlines())
@@ -241,7 +265,7 @@ def main():
             if not runtime_present():
                 install()
             env = environment()
-            os.execvpe(node_path(), [node_path(), str(ENTRY), *argv], env)
+            raise SystemExit(subprocess.call([node_path(), str(ENTRY), *argv], env=env))
         print(json.dumps(result, indent=2))
         return 0
     except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:

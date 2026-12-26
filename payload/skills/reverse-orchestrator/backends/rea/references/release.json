@@ -1,14 +1,14 @@
 {
-  "version": "6.7.0",
+  "version": "7.1.0",
   "source": "https://github.com/morluto/rea",
   "package": "rea-agents",
-  "archive": "rea-agents-6.7.0.tgz",
-  "sha256": "20958a66dba1a011e50a486beb9463a343128ed368c984f94065362c13f51f90",
-  "integrity": "sha512-yhIx2ioJYYT1C/tONfYeitC6LhnKmCh+ZwRUOgYuhSc733lGhkkt73zhug9WmLgxoMdKuqIYGCoBfD4fXkOhFw==",
+  "archive": "rea-agents-7.1.0.tgz",
+  "sha256": "a5df17c007fd6a85072a368c9b944f57699185909cdeee690d0ba274cbebf439",
+  "integrity": "sha512-hUVnKHWF5V2E6S8qFzNsCb80Zy4agVynuv1+4ZzHV0Wt8vVZx2M3OESjrOKORLi5fPYysCnWhAoz4mh+obBkFg==",
   "jadx": {
-    "version": "0.7.1",
-    "url": "https://github.com/1013503897/jadx-headless-mcp/releases/download/v0.7.1/jadx-headless-mcp-0.7.1-all.jar",
-    "sha256": "6e5eacf500b64292bfb73c49797c1958f6ee44646e43e868039ae7feb573ff75"
+    "version": "0.8.1",
+    "url": "https://github.com/1013503897/jadx-headless-mcp/releases/download/v0.8.1/jadx-headless-mcp-0.8.1-all.jar",
+    "sha256": "1348266d3a49df95b1547a244711b5dd19108a931e8da62271d8b60389096b10"
   },
-  "archive_url": "https://registry.npmjs.org/rea-agents/-/rea-agents-6.7.0.tgz"
+  "archive_url": "https://registry.npmjs.org/rea-agents/-/rea-agents-7.1.0.tgz"
 }

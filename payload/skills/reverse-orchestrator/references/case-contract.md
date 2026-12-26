@@ -20,7 +20,7 @@ Record facts separately from interpretation. Findings reference case evidence ID
 
 Strict review checks metadata, evidence/hash references, workitems, timeline and report structure. It does not prove every finding, test every business flow or establish reverse engineering completeness. Review failures block a clean handoff for technical consistency reasons; they introduce no package permission check.
 
-Before sharing an application report, inspect and redact credentials and personal data from copies. Never embed production keys, API tokens or secrets in subprocess arguments, case notes or this skill. The disposable debug key is local to a case with a known public debug password, and is suitable only for testing.
+The disposable debug key is local to a case with a known public debug password, and is suitable only for testing.
 
 For user-facing saved deliverables, preserve the case/reports using the host's durable project storage or Library workflow. The skill's own installation is persistent independently of transient case runtime files. Do not claim that scratch-only application evidence is durably saved.
 

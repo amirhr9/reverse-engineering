@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/Hack-with-Github/Awesome-Hacking",
   "branch": "master",
-  "commit": "b2bb13aa69b4f568a1bab0cbb17b7a00a350dc36",
-  "commit_date": "2026-07-26T08:59:02+05:30",
-  "reviewed_on": "2026-10-04",
+  "commit": "440486fd08b0a0d9ad9a041a0bb234dcdf65dee2",
+  "commit_date": "2026-10-27T01:45:52Z",
+  "reviewed_on": "2026-12-16",
   "license": "CC0-1.0",
   "scope": "Top-level catalogue snapshot only; linked repositories and their tools are not bundled or installed."
 }

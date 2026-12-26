@@ -9,7 +9,9 @@ def main():
  src=Path(subprocess.check_output([sys.executable,str(ROOT/'scripts/tool.py'),'source'],text=True).strip())
  checks=[];env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1')
  engines=[('bash',['bash'],'.sh')]
- if args.pwsh:engines.append(('powershell',[args.pwsh,'-NoProfile','-File'],'.ps1'))
+ if args.pwsh:
+  pw_flags=[args.pwsh,'-NoProfile','-ExecutionPolicy','Bypass','-File'] if os.name=='nt' else [args.pwsh,'-NoProfile','-File']
+  engines.append(('powershell',pw_flags,'.ps1'))
  states=[None,'pending','unknown','granted','denied','withdrawn','revoked','malformed']
  with tempfile.TemporaryDirectory(prefix='scope-policy-') as temp:
   project=Path(temp);sample=project/'input with spaces.bin';sample.write_bytes(b'local fixture\n')
@@ -36,10 +38,10 @@ def main():
      invoke('case-guard',guard+[flag('--inputs-only','-InputsOnly')],2 if blocked else 0,name+' metadata state '+str(state))
      if blocked:
       invoke('case-guard',guard+[flag('--force','-Force')],2,name+' force cannot override '+state)
-    denied=base+'\n## auth\n- status: denied\n';scope.write_text(denied)
+    denied=base+'\n## auth\n- status: denied\n';scope.write_text(denied, encoding='utf-8')
     invoke('case-init',flags+[flag('--auth-granted','-AuthGranted')],2,'resume cannot overwrite recorded denial')
     assert scope.read_text(encoding='utf-8-sig')==denied
-    scope.write_text(base+'\n## auth\n- status: granted\n')
+    scope.write_text(base+'\n## auth\n- status: granted\n', encoding='utf-8')
     invoke('case-init',flags,0,'resume preserves established authorization')
     assert '- status: granted' in scope.read_text(encoding='utf-8-sig')
     invoke('case-guard',guard,0,'preserved authorization remains usable')
@@ -49,14 +51,14 @@ def main():
     invoke('case-guard',guard,2,'missing input assets rejected')
   spec=importlib.util.spec_from_file_location('fixtures',src/'skills/case-review/tests/test_review_case.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
   case=project/'review';module.ReviewCaseTests().write_case(case);scope=case/'scope.md'
-  base=re.sub(r'(?ms)^## auth\n.*?(?=^## |\Z)','',scope.read_text())
+  base=re.sub(r'(?ms)^## auth\n.*?(?=^## |\Z)','',scope.read_text(encoding='utf-8'))
   for state in states:
    scope.write_text(base+('' if state is None else '\n## auth\n- status: '+state+'\n'))
    report=module.REVIEW_CASE.review_case(case,verify_hashes=True,strict=True)
    expected='FAIL' if state in {'denied','withdrawn','revoked','malformed'} else 'PASS'
    assert report['status']==expected,(state,report)
    checks.append('strict review scope state '+str(state))
-  scope.write_text(base);(case/'evidence/sample.bin').write_bytes(b'changed')
+  scope.write_text(base, encoding='utf-8');(case/'evidence/sample.bin').write_bytes(b'changed')
   report=module.REVIEW_CASE.review_case(case,verify_hashes=True,strict=True)
   assert report['status']=='FAIL' and any(x['code']=='artifact.hash_mismatch' for x in report['issues'])
   checks.append('strict review rejects artifact hash tampering')

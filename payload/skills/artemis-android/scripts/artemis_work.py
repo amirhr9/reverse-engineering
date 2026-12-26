@@ -11,7 +11,7 @@ def environment():
     for k in ('OPENCLAW_WEBHOOK_URL','MCP_NOTIFICATION_WEBHOOK','ARTEMIS_WEBHOOK_URL','ARTEMIS_NOTIFY_CMD'):e.pop(k,None)
     return e
 def doctor():
-    root=HOME/'runtime'; python=root/'.venv/bin/python'
+    root=HOME/'runtime'; python=root/('.venv/Scripts/python.exe' if os.name=='nt' else '.venv/bin/python')
     adb=os.environ.get('ADB') or shutil.which('adb')
     candidate=Path.home()/'.local/share/android-test/sdk/platform-tools/adb'
     if not adb and candidate.is_file():adb=str(candidate)
@@ -25,24 +25,104 @@ def doctor():
         except (OSError,ValueError,subprocess.TimeoutExpired):pass
     if (root/'.git').is_dir():head=subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()
     return {'runtime_installed':python.is_file(),'commit':head,'pinned_revision':head==PIN,'adb':adb,'model_credential_present':keys,'device_allocated':False,'actual_apk_test_performed':False}
+def _k32():
+    import ctypes
+    from ctypes import wintypes
+    k32 = ctypes.WinDLL('kernel32', use_last_error=True)
+    k32.CreateJobObjectW.argtypes = [wintypes.LPVOID, wintypes.LPCWSTR]
+    k32.CreateJobObjectW.restype = wintypes.HANDLE
+    k32.SetInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, wintypes.LPVOID, wintypes.DWORD]
+    k32.SetInformationJobObject.restype = wintypes.BOOL
+    k32.AssignProcessToJobObject.argtypes = [wintypes.HANDLE, wintypes.HANDLE]
+    k32.AssignProcessToJobObject.restype = wintypes.BOOL
+    k32.TerminateJobObject.argtypes = [wintypes.HANDLE, wintypes.UINT]
+    k32.TerminateJobObject.restype = wintypes.BOOL
+    k32.CloseHandle.argtypes = [wintypes.HANDLE]
+    k32.CloseHandle.restype = wintypes.BOOL
+    return k32
+
+
+def _win_job(proc):
+    import ctypes
+    from ctypes import wintypes
+
+    class JOBOBJECT_BASIC_LIMIT_INFORMATION(ctypes.Structure):
+        _fields_ = [
+            ('PerProcessUserTimeLimit', ctypes.c_int64),
+            ('PerJobUserTimeLimit', ctypes.c_int64),
+            ('LimitFlags', wintypes.DWORD),
+            ('MinimumWorkingSetSize', ctypes.c_size_t),
+            ('MaximumWorkingSetSize', ctypes.c_size_t),
+            ('ActiveProcessLimit', wintypes.DWORD),
+            ('Affinity', ctypes.c_size_t),
+            ('PriorityClass', wintypes.DWORD),
+            ('SchedulingClass', wintypes.DWORD),
+        ]
+
+    class IO_COUNTERS(ctypes.Structure):
+        _fields_ = [(n, ctypes.c_uint64) for n in ('ReadOperationCount', 'WriteOperationCount', 'OtherOperationCount', 'ReadTransferCount', 'WriteTransferCount', 'OtherTransferCount')]
+
+    class JOBOBJECT_EXTENDED_LIMIT_INFORMATION(ctypes.Structure):
+        _fields_ = [
+            ('BasicLimitInformation', JOBOBJECT_BASIC_LIMIT_INFORMATION),
+            ('IoInfo', IO_COUNTERS),
+            ('ProcessMemoryLimit', ctypes.c_size_t),
+            ('JobMemoryLimit', ctypes.c_size_t),
+            ('PeakProcessMemoryUsed', ctypes.c_size_t),
+            ('PeakJobMemoryUsed', ctypes.c_size_t),
+        ]
+
+    k32 = _k32()
+    job = k32.CreateJobObjectW(None, None)
+    if not job:
+        return None
+    info = JOBOBJECT_EXTENDED_LIMIT_INFORMATION()
+    info.BasicLimitInformation.LimitFlags = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+    if not k32.SetInformationJobObject(job, 9, ctypes.byref(info), ctypes.sizeof(info)):
+        k32.CloseHandle(job)
+        return None
+    if not k32.AssignProcessToJobObject(job, wintypes.HANDLE(int(proc._handle))):
+        k32.CloseHandle(job)
+        return None
+    return job
+
+
+def _win_reap_job(job, k32=None):
+    if not job:
+        return
+    k32 = k32 or _k32()
+    k32.TerminateJobObject(job, 1)
+    k32.CloseHandle(job)
+
+
 def bounded(cmd,env,cwd,output,seconds):
     start=time.monotonic();expired=False
-    with output.open('w') as log:
-        p=subprocess.Popen(cmd,env=env,cwd=cwd,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+    with output.open('w', encoding='utf-8') as log:
+        p=subprocess.Popen(cmd,env=env,cwd=cwd,stdout=log,stderr=subprocess.STDOUT,start_new_session=(os.name=='posix'))
+        job = _win_job(p) if os.name == 'nt' else None
         try:
             try:rc=p.wait(timeout=seconds)
             except subprocess.TimeoutExpired:
-                expired=True;os.killpg(p.pid,signal.SIGTERM)
-                try:rc=p.wait(timeout=5)
-                except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);rc=p.wait()
+                expired=True
+                if os.name == 'posix':
+                    os.killpg(p.pid,signal.SIGTERM)
+                    try:rc=p.wait(timeout=5)
+                    except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);rc=p.wait()
+                else:
+                    _win_reap_job(job); job = None
+                    rc=p.wait(timeout=5)
         finally:
-            # Reap the owned group on success, failure, timeout and interruption.
-            try:
-                os.killpg(p.pid,signal.SIGTERM)
-                time.sleep(.2)
-                os.killpg(p.pid,signal.SIGKILL)
-            except ProcessLookupError:
-                pass
+            # Reap the owned group/job on success, failure, timeout and interruption.
+            if os.name == 'posix':
+                try:
+                    os.killpg(p.pid,signal.SIGTERM)
+                    time.sleep(.2)
+                    os.killpg(p.pid,signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+            elif job:
+                _win_reap_job(job)
+                job = None
             try:p.wait(timeout=1)
             except subprocess.TimeoutExpired:p.kill();p.wait()
     return {'status':'timeout' if expired else ('execution_completed' if rc==0 else 'execution_failed'),'exit_code':rc,'elapsed_seconds':round(time.monotonic()-start,2),'apk_assertions_passed':False}
@@ -62,7 +142,8 @@ def execute(a):
     else:
         e=environment();e.update(ADB_DEVICE_SERIAL=a.serial,ARTEMIS_ARTEMIS_JSONC=str(config))
         e['PATH']=str(Path(d['adb']).parent)+os.pathsep+e.get('PATH','')
-        cmd=[str(HOME/'runtime/.venv/bin/artemis'),'run',a.goal,'--profile',a.profile,'--device-serial',a.serial,'--standalone','--traces-path',str(out/'traces')]
+        artemis_bin = HOME / ('runtime/.venv/Scripts/artemis.exe' if os.name == 'nt' else 'runtime/.venv/bin/artemis')
+        cmd=[str(artemis_bin),'run',a.goal,'--profile',a.profile,'--device-serial',a.serial,'--standalone','--traces-path',str(out/'traces')]
         if a.profile=='pro':cmd+=['--verification-level','strict']
         result=bounded(cmd,e,HOME/'runtime',out/'execution.log',a.seconds)
         result.update(device_allocated=False,profile=a.profile,serial=a.serial,commit=PIN,requires_independent_assertions=True)

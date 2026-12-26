@@ -15,7 +15,7 @@ ALIASES = {
 }
 
 def entries():
-    content = (Path(__file__).resolve().parents[1] / "references" / "catalog.md").read_text()
+    content = (Path(__file__).resolve().parents[1] / "references" / "catalog.md").read_text(encoding='utf-8')
     group = ""
     records = []
     for line in content.splitlines():

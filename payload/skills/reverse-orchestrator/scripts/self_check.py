@@ -14,7 +14,7 @@ def check():
     with tempfile.TemporaryDirectory(prefix='reverse-orchestrator-check-') as tmp:
         root = Path(tmp)
         sample = root / 'sample with spaces.js'
-        sample.write_text('export const answer = 42;\n')
+        sample.write_text('export const answer = 42;\n', encoding='utf-8')
         def run(*args, code=0):
             nonlocal count
             p = subprocess.run([sys.executable, str(CLI), *map(str, args)], capture_output=True, text=True, timeout=90)
@@ -66,7 +66,7 @@ def check():
         run('verify', '--case', case)
         run('reset', '--case', case, '--step', 'analysis', '--reason', 'Continue investigation')
         state_path = case / 'state.json'
-        state = json.loads(state_path.read_text())
+        state = json.loads(state_path.read_text(encoding='utf-8'))
         state['steps']['analysis']['status'] = 'running'
         state_path.write_text(json.dumps(state))
         resumed = run('status', '--case', case)
@@ -75,8 +75,8 @@ def check():
         run('next', '--case', case)
         orphan = case / 'runs/analysis-005'
         orphan.mkdir()
-        (orphan / 'stdout.txt').write_text('Interrupted but preserved output\n')
-        (orphan / 'stderr.txt').write_text('')
+        (orphan / 'stdout.txt').write_text('Interrupted but preserved output\n', encoding='utf-8')
+        (orphan / 'stderr.txt').write_text('', encoding='utf-8')
         restored = run('status', '--case', case)
         assert len(restored['steps']['analysis']['attempts']) == 5
         assert restored['steps']['analysis']['status'] == 'interrupted'
@@ -88,22 +88,22 @@ def check():
         run('triage', '--case', url_case)
         run('decode', '--case', url_case, code=1)
         marker = url_case / 'should-not-run.txt'
-        command = [sys.executable, '-c', 'from pathlib import Path; Path("should-not-run.txt").write_text("executed")']
+        command = [sys.executable, '-c', 'from pathlib import Path; Path("should-not-run.txt").write_text("executed", encoding="utf-8")']
         for step in ('analysis', 'route', 'catalog', 'review'):
             run('exec', '--case', url_case, '--step', step, '--', *command, code=1)
             assert not marker.exists(), 'A step name bypassed the target scope guard'
         scope = url_case / 'scope.md'
-        original_scope = scope.read_text()
-        scope.write_text(original_scope + '\n## auth\n- status: granted\n')
+        original_scope = scope.read_text(encoding='utf-8')
+        scope.write_text(original_scope + '\n## auth\n- status: granted\n', encoding='utf-8')
         run('exec', '--case', url_case, '--step', 'allowed', '--', sys.executable, '-c', 'print("authorized fixture")')
         run('route', '--case', url_case)
-        assert '- status: granted' in scope.read_text()
-        scope.write_text(original_scope + '\n## auth\n- status: revoked\n')
+        assert '- status: granted' in scope.read_text(encoding='utf-8')
+        scope.write_text(original_scope + '\n## auth\n- status: revoked\n', encoding='utf-8')
         run('exec', '--case', url_case, '--step', 'allowed', '--', *command, code=1)
         assert not marker.exists(), 'A retry bypassed revoked scope'
         run('route', '--case', url_case)  # An already recorded route is metadata only.
-        assert '- status: revoked' in scope.read_text()
-        scope.write_text(original_scope)
+        assert '- status: revoked' in scope.read_text(encoding='utf-8')
+        scope.write_text(original_scope, encoding='utf-8')
 
         # A container with nested APKs is a split set, not a standalone APK.
         import zipfile

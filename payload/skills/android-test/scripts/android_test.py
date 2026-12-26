@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Prepare a managed Android target and delegate app operations to agent-device."""
 import argparse
-import fcntl
 import hashlib
 import json
 import os
@@ -33,7 +32,7 @@ def limrun_key():
         import yaml
     except ImportError: return None
     try:
-        data=yaml.safe_load(path.read_text()) or {}
+        data=yaml.safe_load(path.read_text(encoding='utf-8')) or {}
         if not isinstance(data,dict): return None
         key=data.get('api-key')
         return key if isinstance(key,str) and key else None
@@ -73,9 +72,9 @@ def adb(*args, timeout=30, check=True):
 
 def ready():
     try:
-        namespace=os.stat('/proc/self/ns/net').st_ino
+        namespace=(os.stat('/proc/self/ns/net').st_ino if os.name=='posix' and Path('/proc/self/ns/net').exists() else 'windows')
         cache=ROOT/'ready-cache.json'
-        state=json.loads(cache.read_text()) if cache.exists() else {}
+        state=json.loads(cache.read_text(encoding='utf-8')) if cache.exists() else {}
         if adb('emu','avd','name',timeout=5,check=False).stdout.splitlines()[0]!=AVD: return False
         if state.get('network_namespace')==namespace and time.time()-state.get('checked_at',0)<600:
             return adb('get-state',timeout=5,check=False).stdout.strip()=='device'
@@ -86,7 +85,7 @@ def ready():
 
 def config():
     path=ROOT/'config.json'
-    return json.loads(path.read_text()) if path.exists() else {}
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
 
 def doctor():
     if config().get('backend','local')=='limrun':
@@ -94,8 +93,8 @@ def doctor():
         present=[bool(os.getenv(n)) for n in names]
         key=bool(limrun_key())
         return {'backend':'limrun','transport':'official-lim-adb','agent_device':executable('agent-device'),'lim_cli':executable('lim'),'org_key_present':key,'instance_credentials_complete':all(present),'instance_credentials_partial':any(present) and not all(present),'external_instance_supported':False,'credentials_available':key and not any(present),'hard_timeout_seconds':config().get('limrun_hard_seconds',300),'inactivity_timeout_seconds':120,'connection_verification':'Run android-test prepare; this doctor does not authenticate or allocate a device.','ready_for_app_test':False,'app_test_performed':False}
-    emulator=SDK/'emulator/emulator'
-    kvm=os.access('/dev/kvm',os.R_OK|os.W_OK)
+    emulator=SDK/('emulator/emulator.exe' if os.name=='nt' else 'emulator/emulator')
+    kvm=os.access('/dev/kvm',os.R_OK|os.W_OK) if os.name=='posix' else False
     report={'agent_device':executable('agent-device'), 'adb':executable('adb'), 'java':executable('java'), 'sdk':str(SDK), 'emulator_installed':emulator.is_file(), 'kvm_access':kvm, 'avd_configured':(AVDS/f'{AVD}.ini').exists(), 'managed_device':SERIAL, 'managed_device_booted':ready(), 'backend':config().get('backend','local'), 'software_emulation_allowed':config().get('allow_software',False), 'limrun_credentials_present':bool(os.getenv('LIMRUN_API_KEY'))}
     if emulator.is_file():
         r=run([emulator,'-accel-check'],check=False)
@@ -105,8 +104,14 @@ def doctor():
 
 def prepare(timeout=420):
     ROOT.mkdir(parents=True,exist_ok=True)
-    with (ROOT/'prepare.lock').open('a') as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX)
+    with (ROOT/'prepare.lock').open('a',encoding='utf-8') as lock:
+        if os.name=='posix':
+            import fcntl
+            fcntl.flock(lock,fcntl.LOCK_EX)
+        elif os.name=='nt':
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(),msvcrt.LK_LOCK,1)
         return _prepare(timeout)
 
 def _prepare(timeout=420):
@@ -114,8 +119,8 @@ def _prepare(timeout=420):
     cfg=config()
     if cfg.get('backend','local')=='limrun':
         marker=ROOT/'remote-connected.json'
-        ns=os.stat('/proc/self/ns/net').st_ino
-        saved=json.loads(marker.read_text()) if marker.exists() else {}
+        ns=(os.stat('/proc/self/ns/net').st_ino if os.name=='posix' and Path('/proc/self/ns/net').exists() else 'windows')
+        saved=json.loads(marker.read_text(encoding='utf-8')) if marker.exists() else {}
         external=any(os.getenv(n) for n in ('LIM_ANDROID_INSTANCE_URL','LIM_ANDROID_INSTANCE_TOKEN','LIM_ANDROID_INSTANCE_ADB_URL'))
         if not external and limrun_key() and saved.get('network_namespace')==ns and time.time()-saved.get('checked_at',0)<600:
             return {'backend':'limrun','status':'connection_verified','transport':'official-lim-adb','instance_allocated_by_prepare':False,'app_test_performed':False}
@@ -143,7 +148,7 @@ def _prepare(timeout=420):
         if not kvm: args+=['-accel','off']
         log=ROOT/'emulator.log'
         with log.open('ab') as handle:
-            process=subprocess.Popen(args,env=environment(),stdout=handle,stderr=subprocess.STDOUT,start_new_session=True)
+            process=subprocess.Popen(args,env=environment(),stdout=handle,stderr=subprocess.STDOUT,start_new_session=(os.name=='posix'))
         (ROOT/'emulator-pid').write_text(str(process.pid))
         launched=True
     start=time.monotonic()
@@ -166,9 +171,9 @@ def warm_helpers():
     binary=executable('agent-device')
     if not binary: raise RuntimeError('agent-device is missing.')
     package_root=Path(binary).resolve().parent.parent
-    namespace=os.stat('/proc/self/ns/net').st_ino
+    namespace=(os.stat('/proc/self/ns/net').st_ino if os.name=='posix' and Path('/proc/self/ns/net').exists() else 'windows')
     marker=ROOT/'helpers-ready.json'
-    saved=json.loads(marker.read_text()) if marker.exists() else {}
+    saved=json.loads(marker.read_text(encoding='utf-8')) if marker.exists() else {}
     if saved.get('network_namespace')==namespace: return
     helpers=[('snapshot-helper','com.callstack.agentdevice.snapshothelper'),('ime-helper','com.callstack.agentdevice.imehelper')]
     installed=[]
@@ -184,7 +189,7 @@ def warm_helpers():
     for key in ('window_animation_scale','transition_animation_scale','animator_duration_scale'):
         adb('shell','settings','put','global',key,'0',timeout=60)
     capture=adb('shell','am','instrument','-w','-e','waitForIdleTimeoutMs','500','-e','waitForIdleQuietMs','100','-e','timeoutMs','10000','-e','maxDepth','128','-e','maxNodes','5000','com.callstack.agentdevice.snapshothelper/.SnapshotInstrumentation',timeout=180)
-    (ROOT/'helper-warmup.log').write_text(capture.stdout+capture.stderr)
+    (ROOT/'helper-warmup.log').write_text(capture.stdout+capture.stderr, encoding='utf-8')
     # An empty launcher or a closing system dialog can have no stable root. That
     # is a screen result, not a reason to prevent opening the user's target app.
     # Actual smoke/workflow assertions still fail on capture errors.
@@ -200,7 +205,7 @@ def ad_args(args):
             if config().get('backend','local')=='limrun':
                 if args[0] in ('close','artifacts'):
                     state=ROOT/'limrun-adb.json'
-                    serial=json.loads(state.read_text()).get('serial') if state.exists() else None
+                    serial=json.loads(state.read_text(encoding='utf-8')).get('serial') if state.exists() else None
                 else:serial=limrun_adb.ensure(sys.modules[__name__])
             else:serial=SERIAL
             if serial:result+=['--serial',serial]
@@ -273,7 +278,7 @@ def smoke(apk, package, out, expect):
                 r=adb('install','-r','--no-streaming',str(Path(apk).resolve()),timeout=240,check=False)
             else:
                 r=run(ad_args(args),timeout=180,check=False)
-            (out/f'{name}.txt').write_text(r.stdout+r.stderr)
+            (out/f'{name}.txt').write_text(r.stdout+r.stderr, encoding='utf-8')
             result['checks'].append({'name':name,'passed':r.returncode==0})
             if r.returncode: raise RuntimeError(f'{name} failed; see {out}/{name}.txt')
             if name=='snapshot':
@@ -297,14 +302,14 @@ def smoke(apk, package, out, expect):
         if local or (ROOT/'limrun-adb.json').exists():
             try:
                 r=adb('logcat','-d','-t','1500','-v','threadtime',timeout=90,check=False)
-                (out/'logcat.txt').write_text(r.stdout+r.stderr)
+                (out/'logcat.txt').write_text(r.stdout+r.stderr, encoding='utf-8')
                 if r.returncode: result.setdefault('diagnostic_errors',[]).append({'operation':'logcat','returncode':r.returncode})
             except (RuntimeError,subprocess.TimeoutExpired) as exc:
                 (out/'logcat.txt').write_text(timeout_output(exc) if isinstance(exc,subprocess.TimeoutExpired) else str(exc))
                 result.setdefault('diagnostic_errors',[]).append({'operation':'logcat','error':str(exc)})
         try:
             r=run(ad_args(['close']),timeout=90,check=False)
-            (out/'close.txt').write_text(r.stdout+r.stderr)
+            (out/'close.txt').write_text(r.stdout+r.stderr, encoding='utf-8')
             if r.returncode: result.setdefault('diagnostic_errors',[]).append({'operation':'close','returncode':r.returncode})
         except (RuntimeError,subprocess.TimeoutExpired) as exc:
             (out/'close.txt').write_text(timeout_output(exc) if isinstance(exc,subprocess.TimeoutExpired) else str(exc))
@@ -336,7 +341,7 @@ def main():
             candidates=[]
             for folder in skills.iterdir():
                 manifest=folder/'SKILL.md'
-                if manifest.is_file() and re.search(r'^name:\s*artemis-android\s*$',manifest.read_text(),re.M):
+                if manifest.is_file() and re.search(r'^name:\s*artemis-android\s*$',manifest.read_text(encoding='utf-8'),re.M):
                     helper=folder/'scripts/artemis_work.py'
                     if helper.is_file(): candidates.append(helper)
             if len(candidates)!=1:

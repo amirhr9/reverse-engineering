@@ -52,7 +52,7 @@ def wrappers():
     shutil.copy2(SKILL/'references/docker-android-pins.json',docker_root/'manifest.json')
     prefix=f'#!/bin/sh\nexec {shlex.quote(sys.executable)} {shlex.quote(str(ROOT/"android_test.py"))}'
     for name,suffix in [('android-test',' "$@"\n'),('agent-device-android',' ad -- "$@"\n'),('agent-device-work',' bridge -- "$@"\n')]:
-        path=bindir/name;path.write_text(prefix+suffix);path.chmod(0o755)
+        path=bindir/name;path.write_text(prefix+suffix, encoding='utf-8');path.chmod(0o755)
     path=bindir/'docker-android-test'
     path.write_text(f'#!/bin/sh\nexec {shlex.quote(sys.executable)} {shlex.quote(str(ROOT/"docker_android.py"))} "$@"\n');path.chmod(0o755)
     (ROOT/'mcp-config.json').write_text(json.dumps({'mcpServers':{'android-test':{'command':str(bindir/'agent-device-android'),'args':['mcp']}}},indent=2))
@@ -81,7 +81,7 @@ def main():
     SDK.mkdir(parents=True,exist_ok=True)
     if not (SDK/'platform-tools/adb').exists(): shutil.copytree(source_adb,SDK/'platform-tools',dirs_exist_ok=True)
     if args.backend=='local':
-        manifest=json.loads((SKILL/'references/sdk-packages.json').read_text())
+        manifest=json.loads((SKILL/'references/sdk-packages.json').read_text(encoding='utf-8'))
         for pkg in manifest['packages']:
             archive=cache/pkg['name']
             if not archive.exists() and pkg.get('parts') and all((cache/p['name']).exists() for p in pkg['parts']):
@@ -112,7 +112,7 @@ def main():
         if args.native_deb:
             run(['dpkg-deb','--extract',args.native_deb,ROOT/'native'])
         elif not Path('/usr/lib/x86_64-linux-gnu/libxkbfile.so.1').exists() and not (ROOT/'native/usr/lib/x86_64-linux-gnu/libxkbfile.so.1').exists():
-            host=dict(line.split('=',1) for line in Path('/etc/os-release').read_text().splitlines() if '=' in line)
+            host=dict(line.split('=',1) for line in Path('/etc/os-release').read_text(encoding='utf-8').splitlines() if '=' in line)
             pkg=manifest['native_dependency']
             if host.get('ID','').strip('"')!=pkg['distribution'] or host.get('VERSION_ID','').strip('"')!=pkg['version']:
                 raise RuntimeError('Install the host distribution libxkbfile library or supply --native-deb for private extraction.')
@@ -125,7 +125,7 @@ def main():
     else:
         lim=shutil.which('lim',path=binpath)
         if not lim or not subprocess.run([lim,'version'],capture_output=True,text=True,check=True).stdout.startswith('lim/0.35.1 '):
-            run(['npm','install','--global','--prefix',Path.home()/'.local','lim@0.35.1','--ignore-scripts','--no-audit','--no-fund'])
+            run([shutil.which('npm') or 'npm','install','--global','--prefix',Path.home()/'.local','lim@0.35.1','--ignore-scripts','--no-audit','--no-fund'])
         configure(False,args.backend)
     wrappers()
     run([sys.executable,ROOT/'android_test.py','doctor'])

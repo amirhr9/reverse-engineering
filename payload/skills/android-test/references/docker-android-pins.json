@@ -1,7 +1,7 @@
 {
   "docker_version": "29.8.2",
   "compose_version": "5.6.0",
-  "upstream_commit": "5dc1471bd326ada1a5978675eb2732855d39ae54",
+  "upstream_commit": "f5ab95fd992c421842e03354c8d90211a4bd4636",
   "archives": [
     {
       "file": "docker-29.8.2.tgz",
@@ -11,9 +11,9 @@
     },
     {
       "file": "docker-android-source.tar.gz",
-      "size": 26205492,
-      "sha256": "76baa16105b385904b9ee9acf8f1749443ca317f00e577e34636745396ca102c",
-      "url": "https://api.github.com/repos/budtmo/docker-android/tarball/5dc1471bd326ada1a5978675eb2732855d39ae54"
+      "size": 27717629,
+      "sha256": "2db5d1015e16986bd034b176c94133841569848e60c7d1f80dffa3e3367355c1",
+      "url": "https://api.github.com/repos/budtmo/docker-android/tarball/f5ab95fd992c421842e03354c8d90211a4bd4636"
     },
     {
       "file": "docker-compose-linux-x86_64",

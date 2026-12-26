@@ -44,7 +44,7 @@ def main():
         assert result['status'] == 'passed'
         state = run(ORCH, 'status', '--case', case)
         first = state['steps']['rea-analysis']['attempts'][0]
-        produced = json.loads((case / first['stdout']).read_text())
+        produced = json.loads((case / first['stdout']).read_text(encoding='utf-8'))
         assert produced and first['returncode'] == 0 and first['evidence_ids']
         checks.append('real REA query through case with retained canonical output')
         run(ORCH, 'rea', '--case', case, '--', 'identify-flutter-build', '@input', '--format', 'json')
@@ -64,10 +64,10 @@ def main():
         run(ORCH, 'verify', '--case', case)
         checks.append('retry and evidence integrity')
         run(ORCH, 'report', '--case', case)
-        summary = json.loads((case / 'report/summary.json').read_text())
+        summary = json.loads((case / 'report/summary.json').read_text(encoding='utf-8'))
         assert [a['status'] for a in summary['rea_attempts']] == ['passed', 'passed', 'failed', 'passed']
         assert all(a['operation'] == 'identify-flutter-build' for a in summary['rea_attempts'])
-        assert '| 3 | identify-flutter-build | operation | failed |' in (case / 'report/report.md').read_text()
+        assert '| 3 | identify-flutter-build | operation | failed |' in (case / 'report/report.md').read_text(encoding='utf-8')
         checks.append('later success cannot hide an earlier REA failure in the report')
         copied = case / state['input']['path']
         copied.chmod(0o600)

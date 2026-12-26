@@ -29,7 +29,7 @@ def main():
         def provider(folder):
             skill = registry/folder
             (skill/'scripts').mkdir(parents=True)
-            (skill/'SKILL.md').write_text('---\nname: apktool\ndescription: Offline protocol fixture\n---\n')
+            (skill/'SKILL.md').write_text('---\nname: apktool\ndescription: Offline protocol fixture\n---\n', encoding='utf-8')
             launcher = skill/'scripts/apktool.py'
             launcher.write_text('import json,sys\nprint(json.dumps(sys.argv[1:]))\nraise SystemExit(7 if sys.argv[1:]==["fail"] else 0)\n')
             return launcher
@@ -76,7 +76,7 @@ def main():
             checks.append('real provider refuses corrupt JAR through shared bridge')
         inventory = temp/'inventory.json'
         run(['bash', source/'skills/scripts/refresh-tool-index.sh', temp/'inventory.md', inventory], environment=real_env)
-        row = next(row for row in json.loads(inventory.read_text())['tools'] if row['name'] == 'apktool')
+        row = next(row for row in json.loads(inventory.read_text(encoding='utf-8'))['tools'] if row['name'] == 'apktool')
         assert not row['available'] and row['source'] == 'shared-skill'
         assert jar.read_bytes() == b'corrupt offline fixture'
         checks.append('native inventory reports corrupt cache unavailable without restoring it')

@@ -23,10 +23,10 @@ def main():
         raise SystemExit('Tracked runtime was changed; preserve it before restoration')
     subprocess.run([uv,'sync','--frozen']+(['--extra','dev'] if a.dev else []),cwd=root,check=True)
     # Support the host's SOCKS proxy without changing upstream lock.
-    subprocess.run([uv,'pip','install','--python',str(root/'.venv/bin/python'),'socksio==1.0.0'],check=True)
+    subprocess.run([uv,'pip','install','--python',str(root/('.venv/Scripts/python.exe' if os.name=='nt' else '.venv/bin/python')),'socksio==1.0.0'],check=True)
     if not a.skip_web:
-        subprocess.run(['npm','ci','--prefix','apps/showcase_ui','--no-audit','--no-fund'],cwd=root,check=True)
-        subprocess.run(['npm','run','build','--prefix','apps/showcase_ui'],cwd=root,check=True)
+        subprocess.run([shutil.which('npm') or 'npm','ci','--prefix','apps/showcase_ui','--no-audit','--no-fund'],cwd=root,check=True)
+        subprocess.run([shutil.which('npm') or 'npm','run','build','--prefix','apps/showcase_ui'],cwd=root,check=True)
     record={'source':URL,'commit':PIN,'runtime':str(root),'web_built':(root/'apps/showcase_ui/dist/frontend/browser/index.html').is_file(),'socksio':'1.0.0'}
     (home/'installation.json').write_text(json.dumps(record,indent=2)+'\n')
     bindir=Path.home()/'.local/bin'; bindir.mkdir(parents=True,exist_ok=True)

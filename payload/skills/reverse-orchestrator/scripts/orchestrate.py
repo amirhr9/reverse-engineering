@@ -3,7 +3,6 @@
 import argparse
 import contextlib
 import datetime as dt
-import fcntl
 import hashlib
 import json
 import os
@@ -91,11 +90,20 @@ def locked(case):
     if not (case / 'state.json').is_file():
         raise RuntimeError('Not an orchestrator case: state.json is missing')
     with (case / '.orchestrator.lock').open('a') as f:
-        try:
-            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            raise RuntimeError('Another operation is using this case')
-        state = json.loads((case / 'state.json').read_text())
+        if os.name == 'posix':
+            import fcntl
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise RuntimeError('Another operation is using this case')
+        elif os.name == 'nt':
+            import msvcrt
+            try:
+                f.seek(0)
+                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+            except OSError:
+                raise RuntimeError('Another operation is using this case')
+        state = json.loads((case / 'state.json').read_text(encoding='utf-8'))
         if state.get('schema_version') != 1:
             raise RuntimeError('Unsupported case schema')
         recover_attempts(case, state)
@@ -160,7 +168,7 @@ def recover_attempts(case, state):
             continue
         name = match.group(1)
         metadata = folder / 'command.json'
-        record = json.loads(metadata.read_text()) if metadata.is_file() else {
+        record = json.loads(metadata.read_text(encoding='utf-8')) if metadata.is_file() else {
             'argv': [], 'stdout': rel, 'stderr': str((folder / 'stderr.txt').relative_to(case))}
         record['stdout'] = rel
         record['recovered_at'] = now()
@@ -191,7 +199,7 @@ def run_step(case, state, name, argv, timeout=300, success=None, repeat=False, m
     if not metadata_only:
         if not (case / 'scope.md').is_file():
             raise RuntimeError('Route the case before specialist execution')
-        plain(['bash', source() / 'skills/scripts/case-guard.sh', '--case-root', case], 30)
+        plain((['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', source() / 'skills/scripts/case-guard.ps1', '-CaseRoot', case] if os.name == 'nt' else ['bash', source() / 'skills/scripts/case-guard.sh', '--case-root', case]), 30)
     item = state['steps'].setdefault(name, {'status': 'pending', 'attempts': []})
     if item['status'] == 'passed' and not repeat:
         return {'status': 'already_passed', 'step': name, 'next': next_step(state)}
@@ -212,15 +220,15 @@ def run_step(case, state, name, argv, timeout=300, success=None, repeat=False, m
     try:
         with (folder / 'stdout.txt').open('w') as out, (folder / 'stderr.txt').open('w') as err:
             proc = subprocess.Popen(record['argv'], cwd=case, stdin=subprocess.DEVNULL,
-                                    stdout=out, stderr=err, start_new_session=True)
+                                    stdout=out, stderr=err, start_new_session=(os.name == 'posix'))
             try:
                 code = proc.wait(timeout=timeout)
             except (subprocess.TimeoutExpired, KeyboardInterrupt):
-                os.killpg(proc.pid, signal.SIGTERM)
+                (os.killpg(proc.pid, signal.SIGTERM) if os.name == 'posix' else proc.terminate())
                 try:
                     proc.wait(timeout=5)
                 except subprocess.TimeoutExpired:
-                    os.killpg(proc.pid, signal.SIGKILL)
+                    (os.killpg(proc.pid, signal.SIGKILL) if os.name == 'posix' else proc.kill())
                     proc.wait()
                 raise RuntimeError('Operation interrupted or exceeded its time limit; logs were preserved')
         record['returncode'] = code
@@ -311,7 +319,7 @@ def init_case(args):
              'steps': {x: {'status': 'pending', 'attempts': []} for x in steps},
              'evidence': [], 'findings': [], 'notes': [], 'artifacts': {}}
     write_json(dest / 'state.json', state)
-    (dest / 'timeline.md').write_text('# Timeline\n')
+    (dest / 'timeline.md').write_text('# Timeline\n', encoding='utf-8')
     if args.sample: evidence(dest, state, copied, 'triage', 'Copy the supplied input; verify SHA-256')
     write_json(dest / 'state.json', state)
     sync_workitems(dest, state)
@@ -369,13 +377,19 @@ def route(case, state):
     src = source()
     inp = state['input']
     hint = state['hint'] + ' ' + inp.get('kind', '')
-    argv = ['bash', src / 'skills/scripts/case-init.sh', '--hint', hint,
-            '--case-name', state['case_id'], '--project-root', case.parent.parent]
-    if inp.get('path'): argv += ['--sample', ensure_input(case, state), '--preset', 'offline-sample']
-    else: argv += ['--target-url', inp['url']]
+    if os.name == 'nt':
+        argv = ['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', src / 'skills/scripts/case-init.ps1',
+                '-Hint', hint, '-CaseName', state['case_id'], '-ProjectRoot', case.parent.parent]
+        if inp.get('path'): argv += ['-Sample', ensure_input(case, state), '-Preset', 'offline-sample']
+        else: argv += ['-TargetUrl', inp['url']]
+    else:
+        argv = ['bash', src / 'skills/scripts/case-init.sh', '--hint', hint,
+                '--case-name', state['case_id'], '--project-root', case.parent.parent]
+        if inp.get('path'): argv += ['--sample', ensure_input(case, state), '--preset', 'offline-sample']
+        else: argv += ['--target-url', inp['url']]
     def after(folder):
         # case-init creates scope/timeline/workitems; preserve the central history too.
-        scope = (case / 'scope.md').read_text()
+        scope = (case / 'scope.md').read_text(encoding='utf-8')
         match = re.search(r'^- primary_skill:\s*(.+)$', scope, re.M)
         if not match: raise RuntimeError('Reverse Skill did not return a specialist guide')
         relative = 'skills/' + match.group(1).strip()
@@ -385,14 +399,14 @@ def route(case, state):
                           'restored_source': str(src), 'hint': hint}
         write_json(case / 'analysis/route.json', state['route'])
         evidence(case, state, case / 'analysis/route.json', 'route', shlex.join(map(str, argv)))
-        plain(['bash', src / 'skills/scripts/case-guard.sh', '--case-root', case, '--inputs-only'], 30)
-    history = (case / 'timeline.md').read_text()
+        plain((['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', src / 'skills/scripts/case-guard.ps1', '-CaseRoot', case, '-InputsOnly'] if os.name == 'nt' else ['bash', src / 'skills/scripts/case-guard.sh', '--case-root', case, '--inputs-only']), 30)
+    history = (case / 'timeline.md').read_text(encoding='utf-8')
     try:
         return run_step(case, state, 'route', argv, success=after, metadata_only=True)
     finally:
-        current = (case / 'timeline.md').read_text()
+        current = (case / 'timeline.md').read_text(encoding='utf-8')
         if not current.startswith(history):
-            (case / 'timeline.md').write_text(history + '\n' + current)
+            (case / 'timeline.md').write_text(history + '\n' + current, encoding='utf-8')
 
 
 def triage(case, state):
@@ -421,7 +435,7 @@ def triage(case, state):
 def android_info(case, state):
     apk = ensure_input(case, state)
     def after(folder):
-        info = json.loads((folder / 'stdout.txt').read_text())
+        info = json.loads((folder / 'stdout.txt').read_text(encoding='utf-8'))
         if not info.get('package'):
             raise RuntimeError('Manifest package unavailable; restore Android SDK before inspect/test')
         write_json(case / 'analysis/android.json', info)
@@ -491,7 +505,7 @@ def sign(case, state):
     plain([align, '-p', '4', case / unsigned, aligned], 120)
     def after(folder):
         verify = plain([signer, 'verify', '--verbose', '--print-certs', signed], 120)
-        (folder / 'signature-verification.txt').write_text(verify + '\n')
+        (folder / 'signature-verification.txt').write_text(verify + '\n', encoding='utf-8')
         evidence(case, state, folder / 'signature-verification.txt', 'sign', shlex.join([str(signer), 'verify', '--verbose', '--print-certs', str(signed)]))
         state['artifacts']['signed_apk'] = str(signed.relative_to(case))
         evidence(case, state, signed, 'sign')
@@ -509,7 +523,7 @@ def smoke(case, state, args):
     if args.expect_text: argv += ['--expect-text', args.expect_text]
     if args.package: argv += ['--package', args.package]
     def after(folder):
-        result = json.loads((out / 'result.json').read_text())
+        result = json.loads((out / 'result.json').read_text(encoding='utf-8'))
         if result.get('status') != 'launch_and_capture_passed': raise RuntimeError('Device smoke did not pass')
     try:
         return run_step(case, state, 'smoke', argv, 1200, after)
@@ -526,7 +540,7 @@ def smoke(case, state, args):
 def catalog(case, state, query):
     attempt = len(state['steps'].setdefault('catalog', {'status': 'pending', 'attempts': []})['attempts']) + 1
     def after(folder):
-        data = json.loads((folder / 'stdout.txt').read_text())
+        data = json.loads((folder / 'stdout.txt').read_text(encoding='utf-8'))
         write_json(case / 'analysis' / f'catalog-{attempt:03d}.json', data)
     return run_step(case, state, 'catalog', adapter('awesome-hacking', query), success=after, repeat=True, metadata_only=True)
 
@@ -704,7 +718,7 @@ def main():
                 elif cmd == 'guide':
                     if 'route' not in state: raise RuntimeError('Route the case first')
                     guide = source() / state['route']['guide']
-                    result = {'path': str(guide), 'text': guide.read_text()}
+                    result = {'path': str(guide), 'text': guide.read_text(encoding='utf-8')}
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 1 if isinstance(result, dict) and result.get('status') == 'failed' else 0
     except (RuntimeError, OSError, ValueError, subprocess.SubprocessError, zipfile.BadZipFile) as exc:

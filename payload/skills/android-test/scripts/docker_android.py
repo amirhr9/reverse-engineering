@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Local KVM Docker-Android fallback; never allocates a Limrun device."""
 import argparse
-import fcntl
 import json
 import os
 import platform
@@ -48,7 +47,7 @@ def setup():
         source = Path(__file__).resolve().parent.parent/'references/docker-android-pins.json'
         if not source.exists(): raise RuntimeError('Docker-Android manifest missing; restore the saved kit.')
         shutil.copy2(source, pin)
-    image = json.loads(pin.read_text())['image']['image']
+    image = json.loads(pin.read_text(encoding='utf-8'))['image']['image']
     spec = {'services': {'android': {
         'image': image, 'platform': 'linux/amd64', 'container_name': NAME,
         'labels': {OWNER: PROJECT}, 'devices': ['/dev/kvm:/dev/kvm'],
@@ -85,7 +84,7 @@ def owned():
     if r.returncode: return None
     item = json.loads(r.stdout)[0]
     labels = item['Config'].get('Labels') or {}
-    pin = json.loads((ROOT/'manifest.json').read_text())['image']['image']
+    pin = json.loads((ROOT/'manifest.json').read_text(encoding='utf-8'))['image']['image']
     if labels.get(OWNER) != PROJECT or labels.get('com.docker.compose.project') != PROJECT or item['Config']['Image'] != pin:
         raise RuntimeError('Container name belongs to another deployment; refusing to use or stop it.')
     return item
@@ -111,7 +110,7 @@ def doctor():
                 report['docker_daemon_ready'] = info.returncode == 0
                 if info.returncode: report['daemon_error'] = (info.stderr or info.stdout)[-1200:]
                 if report['docker_daemon_ready']:
-                    image = json.loads((ROOT/'manifest.json').read_text())['image']['image']
+                    image = json.loads((ROOT/'manifest.json').read_text(encoding='utf-8'))['image']['image']
                     report['image_cached'] = docker('image', 'inspect', image, check=False).returncode == 0
                     item = owned()
                     if item and item['State']['Running']:
@@ -173,7 +172,7 @@ def smoke(apk, out, expect):
         if int(details['min_sdk'])>int(api) or (details['native_abis'] and not set(abis).intersection(details['native_abis'])): raise RuntimeError('APK/API/ABI incompatibility.')
         adb('logcat', '-c')
         r = adb('install', '-r', str(Path(apk).resolve()), timeout=240, check=False)
-        (out/'install.txt').write_text(r.stdout+r.stderr)
+        (out/'install.txt').write_text(r.stdout+r.stderr, encoding='utf-8')
         result['checks'].append({'name': 'install', 'passed': r.returncode == 0})
         if r.returncode: raise RuntimeError('APK installation failed.')
         result['app_test_performed'] = True
@@ -182,7 +181,7 @@ def smoke(apk, out, expect):
         if expect: commands.append(('assert-text', ['wait', 'text', expect, '30000', '--json']))
         commands.extend([('snapshot', ['snapshot', '-i', '--json']), ('screenshot', ['screenshot', str(out/'screen.png'), '--json'])])
         for name, args in commands:
-            r = agent(args, check=False); (out/f'{name}.txt').write_text(r.stdout+r.stderr)
+            r = agent(args, check=False); (out/f'{name}.txt').write_text(r.stdout+r.stderr, encoding='utf-8')
             result['checks'].append({'name': name, 'passed': r.returncode == 0})
             if r.returncode: raise RuntimeError(f'{name} failed.')
             if name == 'snapshot' and json.loads(r.stdout).get('data', {}).get('androidSnapshot', {}).get('systemSurfaceOnly', False): raise RuntimeError('System surface obscures app UI.')
@@ -197,7 +196,7 @@ def smoke(apk, out, expect):
         if active:
             for name, operation in [('logcat', lambda: adb('logcat', '-d', '-t', '1500', check=False)), ('close', lambda: agent(['close'], check=False))]:
                 try:
-                    r = operation(); (out/f'{name}.txt').write_text(r.stdout+r.stderr)
+                    r = operation(); (out/f'{name}.txt').write_text(r.stdout+r.stderr, encoding='utf-8')
                 except (RuntimeError, subprocess.TimeoutExpired) as exc: (out/f'{name}.txt').write_text(str(exc))
         (out/'result.json').write_text(json.dumps(result, indent=2)+'\n')
     return result

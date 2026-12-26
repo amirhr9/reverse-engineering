@@ -40,7 +40,7 @@ python3 "$ORCH" verify --case "$CASE"
 python3 "$ORCH" review --case "$CASE"
 ```
 
-Read Android Test before device operations. Launch a persistent PTY `bash --noprofile --norc` through exec_command, then use write_stdin for every ADB/emulator/agent-device operation in that shell. Independent exec cells may have different network/PID namespaces. Do not copy credential values into arguments, notes, logs or reports; use the selected tool's private credentials mechanism. `exec` does not redact payloads or automatically register artifacts that a command writes; register the stable output files explicitly.
+Read Android Test before device operations. Launch a persistent PTY `bash --noprofile --norc` through exec_command, then use write_stdin for every ADB/emulator/agent-device operation in that shell. Independent exec cells may have different network/PID namespaces. Use the selected tool's private credentials mechanism. `exec` does not redact payloads or automatically register artifacts that a command writes; register the stable output files explicitly.
 
 Automatic cloud provisioning uses Android Test's configured budget and owned-resource rules. Check current credits/rates when choosing Limrun. Do not silently allocate a replacement cloud device or switch to a costly service to bypass a technical failure.
 
