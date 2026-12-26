@@ -1,0 +1,16 @@
+{
+  "name": "reverse-skill",
+  "repository": "https://github.com/zhaoxuya520/reverse-skill",
+  "commit": "cab634bd855fc287f6e420c1f36fd1a6b9245960",
+  "branch": "main",
+  "source_archive_sha256": "934ec470ce8b96211ca828ecf0fa20bd912956f4dc1b9204d9c6d55b5d3bdd0e",
+  "source_archive_bytes": 3763126,
+  "license": "MIT",
+  "retrieved_utc": "2026-10-08",
+  "adapter_name": "reverse-skill",
+  "entry": "skills/SKILL.md",
+  "bundle_sha256": "cdc399b9019b7061ac92f4e1507642b46b75ec84201edf7bb9e377744e529ab0",
+  "bundled_files": 599,
+  "customization": "task-inputs-v1+shared-apktool-v1+scope-policy-v2",
+  "customized_files": 143
+}

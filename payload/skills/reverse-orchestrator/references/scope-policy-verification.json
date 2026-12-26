@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-10-10T17:18:42.501120+00:00",
+  "status": "PASS",
+  "bundle_sha256": "cdc399b9019b7061ac92f4e1507642b46b75ec84201edf7bb9e377744e529ab0",
+  "orchestrator": {
+    "status": "passed",
+    "checks": 45,
+    "device_test_performed": false,
+    "coverage": [
+      "case lifecycle",
+      "real adapters and strict review",
+      "repeat commands",
+      "failure/retry",
+      "timeout",
+      "resume",
+      "evidence tamper",
+      "finding evidence",
+      "URL inputs",
+      "split guard",
+      "network execution authorization",
+      "reserved-step scope enforcement",
+      "revoked retry rejection"
+    ]
+  },
+  "forward_use": {
+    "local_js": "one evidence-linked validated finding; strict review PASS; integrity 12 artifacts",
+    "apk_decode": "PASS",
+    "apk_rebuild": "PASS after recorded disposable framework metadata repair",
+    "apk_output_sha256": "e77e008d168c7907584be2c4dd5ec28827f90738bbf45152bb14cad37fa4e7ea",
+    "apk_output_bytes": 2461
+  },
+  "limitations": [
+    "PowerShell scripts updated but not executed: pwsh unavailable",
+    "Android SDK-based inspection unavailable in the current runtime",
+    "Device installation/runtime and signing not performed"
+  ],
+  "project_license_gate": false,
+  "scope_denials_enforced": true
+}

@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "reverse_skill_delta": "patches/reverse-skill/delta.json",
+  "reverse_skill_changed_files": 143,
+  "export_overlays": [],
+  "groups": [
+    {
+      "id": "scope-policy-v2",
+      "components": [
+        "reverse-skill",
+        "reverse-orchestrator"
+      ],
+      "paths": [
+        "skills/scripts/case-policy.py",
+        "skills/scripts/case-init.sh",
+        "skills/scripts/case-init.ps1",
+        "skills/scripts/case-guard.sh",
+        "skills/scripts/case-guard.ps1",
+        "skills/case-review/scripts/review_case.py",
+        "scripts/orchestrate.py"
+      ],
+      "result": "No separate project-license gate for supplied local files; preserve established task authorization; explicit denial/revocation blocks metadata/execute/retry/force; network execution requires actual granted scope"
+    },
+    {
+      "id": "task-inputs-v1",
+      "components": [
+        "reverse-skill"
+      ],
+      "paths": [
+        "skills/scripts/case-init.sh",
+        "skills/scripts/case-init.ps1",
+        "skills/scripts/case-guard.sh"
+      ],
+      "result": "Record and preserve concrete file/URL inputs, hashes, network mode and resume scope"
+    },
+    {
+      "id": "shared-apktool-v1",
+      "components": [
+        "reverse-skill",
+        "apktool",
+        "reverse-orchestrator"
+      ],
+      "paths": [
+        "skills/scripts/shared-apktool.py",
+        "skills/scripts/shared-tools/apktool",
+        "skills/scripts/bootstrap-reverse.sh",
+        "skills/scripts/bootstrap-reverse.ps1",
+        "skills/apk-reverse/scripts/decode.sh",
+        "skills/apk-reverse/scripts/rebuild-sign-install.sh"
+      ],
+      "result": "Resolve one provider by frontmatter; no apt/brew/second JAR fallback; verify shared pin/cache; preserve argument boundaries"
+    },
+    {
+      "id": "immutable-evidence-and-resume",
+      "components": [
+        "rahbar",
+        "reverse-orchestrator"
+      ],
+      "result": "Append attempts/evidence, reject input/evidence mutation, preserve orphan logs, invalidate dependent outputs correctly; success is not acceptance"
+    },
+    {
+      "id": "rea-embedded-repair",
+      "components": [
+        "reverse-orchestrator"
+      ],
+      "paths": [
+        "backends/rea/scripts/rea.py",
+        "backends/rea/references/upstream/UPSTREAM_GUIDE.md",
+        "scripts/orchestrate.py"
+      ],
+      "result": "Pinned npm/JADX and lock; actual Node ps ownership probe; selected JAR override is not masked; upstream guide is not registered as duplicate skill; report preserves failure per command and distinguishes help from analysis"
+    },
+    {
+      "id": "bounded-android-and-artemis",
+      "components": [
+        "android-test",
+        "artemis-android"
+      ],
+      "result": "One persistent shell, owned bounded Limrun device, official ADB bridge rather than unsupported direct-instance vars; one UI controller, explicit serial, model/device/budget preflight and cleanup; no automatic Artemis route before real validation"
+    },
+    {
+      "id": "native-work-adapters",
+      "components": [
+        "gsd-core",
+        "agent-skills",
+        "ponytail",
+        "task-observer",
+        "graphify",
+        "claude-mem",
+        "headroom",
+        "omniroute"
+      ],
+      "result": "Pinned independent source/runtime, task-scoped composition, no blanket hooks; Graphify evidence-checked semantic import/offline visual/MCP; worker/gateway dormant; full-detail evidence protected; localhost gateway sync defaults disabled"
+    },
+    {
+      "id": "portable-export-binding",
+      "components": [
+        "bootstrap.py",
+        "launch.py",
+        "runtimes.py"
+      ],
+      "result": "New export utilities: reuse by semantic name, independent directory bindings, no reinstallation of existing skills, selective missing-file repair, task-scoped leader inventory overlay and explicit runtime plans; original installed source is not modified"
+    }
+  ],
+  "historical_test_records_are_not_new_runtime_tests": true
+}

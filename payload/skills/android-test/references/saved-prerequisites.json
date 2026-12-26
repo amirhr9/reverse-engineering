@@ -1,0 +1,85 @@
+{
+  "files": [
+    {
+      "file_name": "agent-device-work-kit-0.21.20.zip",
+      "library_file_id": "libfile_00efad6b170c8191a94d2e01f780e617",
+      "file_id": "file_00000000443881f696b73731346b59c1",
+      "path": "/agent-device-work-kit-0.21.20.zip"
+    },
+    {
+      "file_name": "commandline-tools.zip",
+      "library_file_id": "libfile_4f47cb9265d8819194468902c90675e9",
+      "file_id": "file_000000004cb081f68205d42560295306",
+      "path": "/commandline-tools.zip"
+    },
+    {
+      "file_name": "emulator-linux.zip",
+      "library_file_id": "libfile_4983fbf16120819197915ca083040109",
+      "file_id": "file_000000000f7881f58b5a292623fb3803",
+      "path": "/emulator-linux.zip"
+    },
+    {
+      "file_name": "android-30-google-apis.zip.part01",
+      "library_file_id": "libfile_00f63f82e1348191b271c22c7f85f59b",
+      "file_id": "file_00000000436881f5b10c032679d1f51d",
+      "path": "/android-30-google-apis.zip.part01"
+    },
+    {
+      "file_name": "android-30-google-apis.zip.part02",
+      "library_file_id": "libfile_03f5960c9ac08191ab89a3d5dc972637",
+      "file_id": "file_00000000d5e481f58e0ccf88ea7a2dea",
+      "path": "/android-30-google-apis.zip.part02"
+    },
+    {
+      "file_name": "android-30-google-apis.zip.part03",
+      "library_file_id": "libfile_fe248dff518481918371a416f58091da",
+      "file_id": "file_000000003b4c81f583f90852361970df",
+      "path": "/android-30-google-apis.zip.part03"
+    },
+    {
+      "file_name": "android-30-google-apis.zip.part04",
+      "library_file_id": "libfile_393d3561c09c819194fe21bc45d8752e",
+      "file_id": "file_00000000145081f59957124f8a04498d",
+      "path": "/android-30-google-apis.zip.part04"
+    },
+    {
+      "file_name": "libxkbfile1-noble-amd64.deb",
+      "library_file_id": "libfile_07286c2edaf8819187e002789de1f60b",
+      "file_id": "file_00000000bf1881f5bd9554d6eeba9582",
+      "path": "/libxkbfile1-noble-amd64.deb"
+    },
+    {
+      "file_name": "build-tools-35.zip",
+      "library_file_id": "libfile_7784081597f4819187b1cfabe023ca48",
+      "file_id": "file_0000000053c881f5b9887fc28c76bcfa",
+      "path": "/build-tools-35.zip"
+    },
+    {
+      "file_name": "platform-30.zip",
+      "library_file_id": "libfile_4dbb72884c1c8191a4d508d531372275",
+      "file_id": "file_000000002d7c81f5ae364fba2d6f29d6",
+      "path": "/platform-30.zip"
+    },
+    {
+      "file_name": "docker-android-fallback-kit.zip",
+      "library_file_id": "libfile_05ef3776ee608191a7d77ca2f191a291",
+      "file_id": "file_00000000172081f59a3e7bb75cfbbd27",
+      "path": "/docker-android-fallback-kit.zip",
+      "size_bytes": 151236192,
+      "sha256": "87fb9bc081a9849950d0fdbecd27c529624debe16916f1bf132c90889aa50a35",
+      "runtime_ready": false,
+      "app_test_performed": false,
+      "container_image_cached": false
+    },
+    {
+      "file_name": "android-free-github-ci.zip",
+      "library_file_id": "libfile_b8dddd30c8e48191b270066cb128e039",
+      "file_id": "file_00000000807c8210bdf62fd00c321580",
+      "path": "/fp315e6865/android-free-github-ci.zip",
+      "size_bytes": 27106,
+      "sha256": "06aedb350a7ee4b4a05e55ddee26999bc3257d2fb9bb2e9012518457463c06b4",
+      "github_workflow_executed": false,
+      "android_runtime_tested_on_github": false
+    }
+  ]
+}

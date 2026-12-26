@@ -1,0 +1,8 @@
+{
+  "name": "rea-work-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "rea-agents": "file:rea-agents-6.7.0.tgz"
+  }
+}

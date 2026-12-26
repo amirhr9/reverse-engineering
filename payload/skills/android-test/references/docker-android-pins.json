@@ -1,0 +1,46 @@
+{
+  "docker_version": "29.8.2",
+  "compose_version": "5.6.0",
+  "upstream_commit": "5dc1471bd326ada1a5978675eb2732855d39ae54",
+  "archives": [
+    {
+      "file": "docker-29.8.2.tgz",
+      "size": 85591344,
+      "sha256": "995d1ef289677f74fd58d8d2c35727b6a4ee389c69db8638a3e42d0487aa5b0f",
+      "url": "https://download.docker.com/linux/static/stable/x86_64/docker-29.8.2.tgz"
+    },
+    {
+      "file": "docker-android-source.tar.gz",
+      "size": 26205492,
+      "sha256": "76baa16105b385904b9ee9acf8f1749443ca317f00e577e34636745396ca102c",
+      "url": "https://api.github.com/repos/budtmo/docker-android/tarball/5dc1471bd326ada1a5978675eb2732855d39ae54"
+    },
+    {
+      "file": "docker-compose-linux-x86_64",
+      "size": 32663526,
+      "sha256": "40343e21ca777173e69cff5dbafeb37c6f81f3b0d57d9e597f036e95eb63e76a",
+      "url": "https://github.com/docker/compose/releases/download/v5.6.0/docker-compose-linux-x86_64"
+    }
+  ],
+  "image": {
+    "image": "budtmo/docker-android@sha256:1bffbbed5d530284dd355eb73e863411b4a761bc55a00fa1e49fe4a013b6b24a",
+    "tag": "emulator_14.0",
+    "digest": "sha256:1bffbbed5d530284dd355eb73e863411b4a761bc55a00fa1e49fe4a013b6b24a",
+    "media_type": "application/vnd.oci.image.index.v1+json",
+    "platforms": [
+      {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    ],
+    "image_cached": false
+  },
+  "checksum_provenance": {
+    "compose": "Verified against official GitHub release asset SHA-256",
+    "docker_and_source": "Locally computed SHA-256 after complete HTTPS download and gzip/tar verification; recovery integrity pins, not vendor signature verification"
+  }
+}

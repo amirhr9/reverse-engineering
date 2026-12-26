@@ -1,0 +1,276 @@
+{
+  "scope": "All 15 user-installed custom skills in this orchestrator family; system skills and artifact templates are not dependencies",
+  "skills": [
+    {
+      "name": "rahbar",
+      "title_fa": "رهبر",
+      "original_path": "/root/.codex/skills/remote-skills/skill-6ac86cc391148191939201d5aa2745b7",
+      "included_in_this_profile": false,
+      "source": {
+        "origin": "authored-local",
+        "repository": null,
+        "public_identical_adapter_url": null,
+        "recovery": "Included exact payload; no public download URL is claimed"
+      }
+    },
+    {
+      "name": "gsd-core",
+      "title_fa": "GSD Core",
+      "original_path": "/root/.codex/skills/remote-skills/skill-6ac712309d448191a33da23e671b89d8",
+      "included_in_this_profile": false,
+      "source": {
+        "name": "@opengsd/gsd-core",
+        "version": "1.16.0",
+        "repository": "https://github.com/open-gsd/gsd-core",
+        "tarball": "https://registry.npmjs.org/@opengsd/gsd-core/-/gsd-core-1.16.0.tgz",
+        "integrity": "sha512-A3OgmNH8/M0eALNpKZp0bjP0L5puu6rne1keqdFaM+NvqybuYZ2kJOcUH+fCKu6FQBGV0fAUEUE1bs6xqRfF7Q==",
+        "sha256": "ab6a1c616d777689c8145f8c5559518644b1300bf706aa7aabde205b8cbd1a69",
+        "archive": "gsd-core-1.16.0.tgz",
+        "engines": {
+          "npm": ">=10.0.0",
+          "node": ">=24.0.0"
+        },
+        "license": "MIT",
+        "retrieved_utc": "2026-10-08"
+      }
+    },
+    {
+      "name": "agent-skills",
+      "title_fa": "Agent Skills",
+      "original_path": "/root/.codex/skills/remote-skills/skill-6ac71cf79fbc81919ffbfc5f3adef2cf",
+      "included_in_this_profile": false,
+      "source": {
+        "name": "agent-skills",
+        "repository": "https://github.com/addyosmani/agent-skills",
+        "commit": "1401c8b8030e023baeebb31781a6653fe8e93026",
+        "branch": "main",
+        "source_archive_sha256": "73bfc14933bb18e2492dea9dc9ac8b87e0772e6674a1073de69f962c2347cb66",
+        "source_archive_bytes": 350010,
+        "license": "MIT",
+        "retrieved_utc": "2026-10-08",
+        "adapter_name": "agent-skills",
+        "entry": "README.md",
+        "bundle_sha256": "551ab509b1665a311426ddc23f25e3faa1a81d6989f8b007883112eb6e02b61c",
+        "bundled_files": 209
+      }
+    },
+    {
+      "name": "graphify",
+      "title_fa": "Graphify",
+      "original_path": "/root/.codex/skills/remote-skills/skill-6ac71e47839081919a1ccc593f35be49",
+      "included_in_this_profile": false,
+      "source": {
+        "name": "graphify",
+        "repository": "https://github.com/Graphify-Labs/graphify",
+        "commit": "6478eb71237c86ee5fb6a35c702835e987ca445d",
+        "branch": "v8",
+        "source_archive_sha256": "c4c3914c98bb55b2cb5be2d54290300bfad26a8cbc3b0d22a6640a02b81e22b5",
+        "source_archive_bytes": 12830027,
+        "license": "Apache-2.0",
+        "retrieved_utc": "2026-10-08",
+        "adapter_name": "graphify",
+        "entry": "README.md",
+        "python_requirement": "graphifyy[mcp,pdf,office]==0.9.80",
+        "bundle_sha256": "39eac3560cd33d8f21ece456a055c89f69dc0103a3ccca6b4b3d9b633a5cd6bc",
+        "bundled_files": 4,
+        "bundle_scope": "Upstream licenses plus authored local code/document/visualization/MCP operator guide",
+        "additional_python_requirements": [
+          "matplotlib==3.11.2"
+        ]
+      }
+    },
+    {
+      "name": "ponytail",
+      "title_fa": "Ponytail",
+      "original_path": "/root/.codex/skills/remote-skills/skill-6ac71cd300cc81919b6554f4ffcee9de",
+      "included_in_this_profile": false,
+      "source": {
+        "name": "ponytail",
+        "repository": "https://github.com/DietrichGebert/ponytail",
+        "commit": "b088b2df6e08d4306c6a3c3d575fe38c2d2d2989",
+        "branch": "main",
+        "source_archive_sha256": "872e626d15a42a76ebc70f4718190cee1788d37a875de37668e0ab51ccf77344",
+        "source_archive_bytes": 9380599,
+        "license": "MIT",
+        "retrieved_utc": "2026-10-08",
+        "adapter_name": "ponytail",
+        "entry": "skills/ponytail/SKILL.md",
+        "bundle_sha256": "d77865973b8c1ce2fab7b8b8497d08b2eeeb63426e6a72524b57894e0f383dc1",
+        "bundled_files": 127
+      }
+    },
+    {
+      "name": "task-observer",
+      "title_fa": "Task Observer",
+      "original_path": "/root/.codex/skills/remote-skills/skill-6ac71c98562c8191ab7f323ed161b1e1",
+      "included_in_this_profile": false,
+      "source": {
+        "name": "task-observer",
+        "repository": "https://github.com/rebelytics/one-skill-to-rule-them-all",
+        "commit": "da860265ae968bdc6bb13b96c2c75fcb61176b72",
+        "branch": "main",
+        "source_archive_sha256": "24e9608edda17d39841527a49a16f7a6b6b7226e70006e8809d6199444a66afa",
+        "source_archive_bytes": 3356368,
+        "license": "CC-BY-4.0",
+        "retrieved_utc": "2026-10-08",
+        "adapter_name": "task-observer",
+        "entry": "SKILL.md",
+        "bundle_sha256": "745fee6be80ff645e41227679209626346f93df0c912ea6fb23fca9f87064712",
+        "bundled_files": 27
+      }
+    },
+    {
+      "name": "claude-mem",
+      "title_fa": "Claude-Mem",
+      "original_path": "/root/.codex/skills/remote-skills/skill-6ac71eaecfe48191b635972055f0cb33",
+      "included_in_this_profile": false,
+      "source": {
+        "name": "claude-mem",
+        "repository": "https://github.com/thedotmack/claude-mem",
+        "commit": "71ddd11735d6dc38a6356fe376921fc216f2aa38",
+        "branch": "main",
+        "source_archive_sha256": "fe3b4a0770f264bbf788eb1022f3094d31ea16bdc930e0c6db304538667b8a34",
+        "source_archive_bytes": 140036703,
+        "license": "Apache-2.0",
+        "retrieved_utc": "2026-10-08",
+        "adapter_name": "claude-mem",
+        "entry": "README.md",
+        "bundle_sha256": "b3975899da0d0299b60f32dc050af18d0ac7d79259ee4f8d52ee2bd28b58541e",
+        "bundled_files": 1191,
+        "npm_runtime": "claude-mem@13.34.2",
+        "bun_runtime": "@oven/bun-linux-x64@1.4.2"
+      }
+    },
+    {
+      "name": "headroom",
+      "title_fa": "Headroom",
+      "original_path": "/root/.codex/skills/remote-skills/skill-6ac71d4741008191b4c129b26f7ed54e",
+      "included_in_this_profile": false,
+      "source": {
+        "name": "headroom",
+        "repository": "https://github.com/headroomlabs-ai/headroom",
+        "commit": "3c418f6f0b190ad1060413c0eadd77f20ab3cf46",
+        "branch": "main",
+        "source_archive_sha256": "e36cde82561134ebd1865cf96a43b005d5caa2035ef01194086b0e0c54c5b0a3",
+        "source_archive_bytes": 35496603,
+        "license": "Apache-2.0",
+        "retrieved_utc": "2026-10-08",
+        "adapter_name": "headroom",
+        "entry": "README.md",
+        "python_requirement": "headroom-ai[code,mcp]==0.40.0",
+        "bundle_sha256": "182b47404ded5c505af8ae9bbf39c062df8ea016f7b144b99206d448b2ca5d04",
+        "bundled_files": 1173
+      }
+    },
+    {
+      "name": "omniroute",
+      "title_fa": "OmniRoute",
+      "original_path": "/root/.codex/skills/remote-skills/skill-6ac7268f46c88191982f8b1932ea33eb",
+      "included_in_this_profile": false,
+      "source": {
+        "repository": "https://github.com/diegosouzapw/OmniRoute",
+        "npm_version": "3.8.51",
+        "node_engines": {
+          "node": ">=22.22.2 <23 || >=24.0.0 <27"
+        },
+        "tarball": "https://registry.npmjs.org/omniroute/-/omniroute-3.8.51.tgz",
+        "integrity": "sha512-VwwSt+bP9lJiPJXFJMz0nNGGuoewPZU3nFe1SLuO11ADgdSwTegGCxhg8Ov75+31m/cocPxHiO63zygn1XQ0MQ==",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "reverse-orchestrator",
+      "title_fa": "مهندسی معکوس",
+      "original_path": "/root/.codex/skills/remote-skills/skill-6ac76bce67e88191943bd0e5a2989769",
+      "included_in_this_profile": true,
+      "source": {
+        "origin": "authored-local",
+        "repository": null,
+        "public_identical_adapter_url": null,
+        "recovery": "Included exact payload; no public download URL is claimed"
+      }
+    },
+    {
+      "name": "reverse-skill",
+      "title_fa": "Reverse Skill",
+      "original_path": "/root/.codex/skills/remote-skills/skill-6ac71d2043388191bfba8ef78aa22006",
+      "included_in_this_profile": true,
+      "source": {
+        "name": "reverse-skill",
+        "repository": "https://github.com/zhaoxuya520/reverse-skill",
+        "commit": "cab634bd855fc287f6e420c1f36fd1a6b9245960",
+        "branch": "main",
+        "source_archive_sha256": "934ec470ce8b96211ca828ecf0fa20bd912956f4dc1b9204d9c6d55b5d3bdd0e",
+        "source_archive_bytes": 3763126,
+        "license": "MIT",
+        "retrieved_utc": "2026-10-08",
+        "adapter_name": "reverse-skill",
+        "entry": "skills/SKILL.md",
+        "bundle_sha256": "cdc399b9019b7061ac92f4e1507642b46b75ec84201edf7bb9e377744e529ab0",
+        "bundled_files": 599,
+        "customization": "task-inputs-v1+shared-apktool-v1+scope-policy-v2",
+        "customized_files": 143
+      }
+    },
+    {
+      "name": "apktool",
+      "title_fa": "Apktool",
+      "original_path": "/root/.codex/skills/remote-skills/skill-6ac1478485448191839ff945808514ee",
+      "included_in_this_profile": true,
+      "source": {
+        "repository": "https://github.com/iBotPeaches/Apktool",
+        "version": "3.0.3",
+        "download_url": "https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar",
+        "sha256": "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423",
+        "origin": "authored-adapter-for-upstream-tool"
+      }
+    },
+    {
+      "name": "android-test",
+      "title_fa": "Android Test",
+      "original_path": "/root/.codex/skills/remote-skills/skill-6ac2f920445081919dc3104f90a658ff",
+      "included_in_this_profile": true,
+      "source": {
+        "origin": "authored-local",
+        "repository": null,
+        "related_sources": [
+          "https://github.com/callstack/agent-device",
+          "https://developer.android.com/tools",
+          "https://docs.limrun.com/docs/reference/cli",
+          "https://github.com/budtmo/docker-android",
+          "https://github.com/expo/snack"
+        ],
+        "agent_device_version": "0.21.20",
+        "limrun_cli_version": "0.35.1",
+        "public_identical_adapter_url": null
+      }
+    },
+    {
+      "name": "awesome-hacking",
+      "title_fa": "Awesome Hacking",
+      "original_path": "/root/.codex/skills/remote-skills/skill-6ac1d0d647c881918fe7f6d6d80105e9",
+      "included_in_this_profile": true,
+      "source": {
+        "repository": "https://github.com/Hack-with-Github/Awesome-Hacking",
+        "branch": "master",
+        "commit": "b2bb13aa69b4f568a1bab0cbb17b7a00a350dc36",
+        "commit_date": "2026-07-26T08:59:02+05:30",
+        "reviewed_on": "2026-10-04",
+        "license": "CC0-1.0",
+        "scope": "Top-level catalogue snapshot only; linked repositories and their tools are not bundled or installed."
+      }
+    },
+    {
+      "name": "artemis-android",
+      "title_fa": "Artemis Android",
+      "original_path": "/root/.codex/skills/remote-skills/skill-6ad1a8364408819195249234a7d06750",
+      "included_in_this_profile": true,
+      "source": {
+        "repository": "https://github.com/google/artemis",
+        "commit": "351ca8422f7b5b54e80a9c1ce03a222e02415b6b",
+        "origin": "authored-adapter-for-upstream-tool",
+        "python": ">=3.12"
+      }
+    }
+  ]
+}

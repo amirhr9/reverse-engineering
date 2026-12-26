@@ -1,0 +1,14 @@
+interface:
+  display_name: Awesome Hacking
+  short_description: Find security resources and set up selected tools
+  default_prompt: Use $awesome-hacking to find suitable tools for analyzing my Android
+    APK.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

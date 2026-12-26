@@ -1,0 +1,14 @@
+interface:
+  display_name: Artemis Android
+  short_description: Run bounded Android exploration with Artemis
+  default_prompt: Use $artemis-android to explore an Android app and collect verified
+    test evidence.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

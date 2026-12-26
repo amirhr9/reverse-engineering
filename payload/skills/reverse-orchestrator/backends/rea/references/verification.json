@@ -1,0 +1,103 @@
+{
+  "checked_at": "2026-10-20T18:57:43.666730+00:00",
+  "release": "6.7.0",
+  "jadx": "0.7.1",
+  "checks": {
+    "clean_cache_lockfile_restore": "passed",
+    "cli_version": "passed",
+    "full_jdk_compiler_module": "passed",
+    "jadx_release_checksum": "passed",
+    "orchestrator_optional_backend_discovery": "passed",
+    "orchestrator_builtin_apk_query": "passed",
+    "orchestrator_failure_retention": "passed",
+    "immutable_input_tamper_guard": {
+      "input_tamper_rejected": true,
+      "no_specialist_attempt_created": true,
+      "error": "Input copy is missing or has changed; preserve it and create a new case"
+    },
+    "local_stdio_mcp": {
+      "initialized": true,
+      "server": {
+        "name": "rea",
+        "version": "6.7.0"
+      },
+      "tool_count": 207,
+      "flutter_tool_call": "passed",
+      "hosted_session_registered": false
+    },
+    "skill_schema": "passed",
+    "independent_forward_use": {
+      "completed": [
+        "case init/route",
+        "REA Flutter identification",
+        "REA artifact inventory",
+        "shared Apktool decode",
+        "case evidence integrity: 23 artifacts"
+      ],
+      "limits": [
+        "SDK inspect unavailable: apkanalyzer missing",
+        "JADX not attempted because readiness was false",
+        "No device execution or complete application validation"
+      ]
+    },
+    "archive_sha256_and_npm_sha512": "passed",
+    "clean_network_download_and_lockfile_restore": "passed",
+    "embedded_orchestrator_query": "passed"
+  },
+  "fixture": {
+    "kind": "self-authored unsigned APK with Probe.answer() and Probe.twice(); never executed",
+    "sha256": "2c1bfc2534f298ada7fcb87a0f4625e5e46c0feba1aa8d1f4114b762326cde88",
+    "builtin_flutter_detected": false,
+    "flutter_evidence_id": "ev_9e09658eb02131fca4a4f196aa9c289f18eb0a17bcae095e9f761c27cf931ddb"
+  },
+  "known_blockers": [
+    {
+      "families": [
+        "JADX Android code analysis",
+        "isolated JavaScript parsing"
+      ],
+      "status": "blocked_on_current_work_host",
+      "reason": "Execution PID namespace and mounted procfs disagree; REA owned-child preparation fails closed. Actual queries failed and their logs were retained. No ownership checks were bypassed."
+    }
+  ],
+  "not_verified": [
+    "Analysis of a user application",
+    "Ghidra/IDA/Hopper/JEB",
+    "Frida",
+    "Android device execution",
+    "Complete Dart recovery",
+    "207 advertised MCP tools individually"
+  ],
+  "transport": "CLI adapter and local stdio MCP verified; no hosted-session MCP registration",
+  "adapter_sha256": "68ecd1185cd8c058397ecd1ad6ffc0a7b00cea3635542262b879b120108a02f4",
+  "orchestrator_sha256": "ef1f239d7f85f77a3c23856e99c055d0eb3c523e80e0bbc2de083511d738286d",
+  "distribution": "Pinned npm package URL + SHA-256 + npm SHA-512 + dependency lock; runtime archive cached outside skill",
+  "installation_layout": "Embedded optional backend inside reverse-orchestrator; no separate skill record",
+  "repair_audit": {
+    "checked_at": "2026-10-20T19:33:47.158653+00:00",
+    "recovered_from_local_commit": "28b5ccec6bee2d49d1eec409950cbe35f861b577",
+    "rea_adapter_regression_checks": 9,
+    "core_case_checks": 45,
+    "isolated_offline_locked_restore": "passed with cached npm dependencies; core package restored without a network download",
+    "selected_jadx_checks": "missing override is not masked; corrupt override rejected",
+    "process_readiness": "Node executes actual procps ps; cannot establish ownership on this Work host",
+    "android_query": "failed with capability_unavailable/process-ownership",
+    "javascript_query": "failed during owned worker preparation; no provider bypass",
+    "application_or_device_execution": false,
+    "persistence": "Initial repaired commits 5e72f70 and e49a8dd successfully pushed and fetched from origin; subsequent report fix requires its own push confirmation",
+    "per_command_report_regression": "passed; failed attempt remains visible after a later successful query",
+    "local_stdio_mcp": {
+      "server": "rea 6.7.0",
+      "advertised_tools": 207,
+      "identify_flutter_build_call": "passed",
+      "hosted_session_registration": false
+    },
+    "independent_fixture": {
+      "apktool_decode": "passed",
+      "rea_flutter_identification": "passed",
+      "jadx": "blocked by host process ownership",
+      "strict_review": "passed",
+      "evidence_artifacts_verified": 25
+    }
+  }
+}

@@ -1,0 +1,23 @@
+---
+name: ctf-sandbox
+description: Thin PRIMARY for CTF / AWD / 靶场 multi-type orchestration. Hands off to the sidecar CTF-Sandbox-Orchestrator. Use when the user says CTF, AWD, 靶场, or 比赛题 and no more specific pwn/APK/IDA route already won.
+---
+
+# CTF sandbox entry (sidecar, not a second router)
+
+## ACTION REQUIRED（读完后立刻执行）
+
+1. `NOW`: Initialize `scope.md` with the sample/target inputs and technical network profile; continue the selected workflow.
+2. `NOW`: 打开包根下的 `../../CTF-Sandbox-Orchestrator/ctf-sandbox-orchestrator/SKILL.md`，按它的 sandbox 假设继续。
+3. `MUST NOT` 把 40+ 个 `competition-*` 子技能写进 `routing.json`。本入口只是一条 PRIMARY 门闩。
+4. `ACT`: 由 orchestrator 选一个 downstream `competition-*`。具体题型已明确时（pwn/ROP、APK、IDA）应已由 `routing.json` 更靠前的规则赢下，不要再抢。
+
+## 为什么单独一层
+
+`CTF-Sandbox-Orchestrator/` 是 **GPL 旁路包**，任务上下文在沙箱内部。核心路由包仍是 MIT + `scope.md` task record。本 skill 只做关键词入口，不把竞赛树并进核心。
+
+## 任务完成自检（声称完成前 MUST 通过）
+
+- [ ] 我是否先走了 case-init / scope，并记录具体目标？
+- [ ] 我是否打开了 sidecar orchestrator，而不是把 40 个子技能当 PRIMARY？
+- [ ] 若任务其实是 pwn/APK/IDA，我是否让更具体的 PRIMARY 接手？

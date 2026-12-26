@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "checked_at_utc": "2026-10-20T20:13:18.822047+00:00",
+  "status": "passed_with_documented_external_limits",
+  "portable_install_regressions": {
+    "status": "passed",
+    "checked_at": 1792527112.4689512,
+    "checks": [
+      {
+        "name": "reverse integrity",
+        "status": "passed"
+      },
+      {
+        "name": "rahbar integrity",
+        "status": "passed"
+      },
+      {
+        "name": "dry run has no writes",
+        "status": "passed"
+      },
+      {
+        "name": "fresh reverse install",
+        "status": "passed"
+      },
+      {
+        "name": "second reverse install reuses all",
+        "status": "passed"
+      },
+      {
+        "name": "leader composes existing reverse without reinstall",
+        "status": "passed"
+      },
+      {
+        "name": "second leader install reuses fifteen",
+        "status": "passed"
+      },
+      {
+        "name": "leader resolves actual bound directories",
+        "status": "passed"
+      },
+      {
+        "name": "reverse resolves children through registry",
+        "status": "passed"
+      },
+      {
+        "name": "bound selected adapter mutation rejected",
+        "status": "passed"
+      },
+      {
+        "name": "bound child adapter mutation rejected",
+        "status": "passed"
+      },
+      {
+        "name": "redirected child binding rejected",
+        "status": "passed"
+      },
+      {
+        "name": "renamed external modified installation reused",
+        "status": "passed"
+      },
+      {
+        "name": "repair only known missing file",
+        "status": "passed"
+      },
+      {
+        "name": "duplicate provider rejected atomically",
+        "status": "passed"
+      },
+      {
+        "name": "corrupt payload rejected before install",
+        "status": "passed"
+      },
+      {
+        "name": "unknown source change blocks all patches",
+        "status": "passed"
+      },
+      {
+        "name": "apply all exact upstream deltas",
+        "status": "passed"
+      },
+      {
+        "name": "second patch application skips all",
+        "status": "passed"
+      },
+      {
+        "name": "patched local sample needs no extra license gate",
+        "status": "passed"
+      },
+      {
+        "name": "patched local guard accepts scope",
+        "status": "passed"
+      },
+      {
+        "name": "denied scope blocks force",
+        "status": "passed"
+      },
+      {
+        "name": "resume cannot overwrite denial",
+        "status": "passed"
+      },
+      {
+        "name": "network metadata initialization without requests",
+        "status": "passed"
+      },
+      {
+        "name": "network execution requires grant",
+        "status": "passed"
+      },
+      {
+        "name": "network metadata remains readable",
+        "status": "passed"
+      }
+    ],
+    "check_count": 26,
+    "scope": "Transfer integrity, isolated install/reuse/bindings, precise patches and offline scope behavior",
+    "device_tests_performed": false,
+    "model_calls_performed": false,
+    "runtimes_downloaded": false
+  },
+  "runtime_preservation_regressions": {
+    "status": "passed",
+    "check_count": 4,
+    "checks": [
+      "Existing wrong-version runtime is preserved, not reinstalled",
+      "Exit zero without readiness fails restoration and remains nonzero",
+      "Apply never executes install command for an occupied incompatible runtime",
+      "Ready runtime is reused without invoking installer"
+    ],
+    "network_used": false
+  },
+  "fresh_behavior_suites": [
+    {
+      "name": "rahbar",
+      "exit_code": 0,
+      "checks": 30,
+      "cache_scope": "Path.home replaced only in test Python processes with temporary user root; active skills unchanged"
+    },
+    {
+      "name": "reverse-core",
+      "exit_code": 0,
+      "checks": 45,
+      "cache_scope": "Path.home replaced only in test Python processes with temporary user root; active skills unchanged"
+    },
+    {
+      "name": "scope-policy",
+      "exit_code": 0,
+      "checks": 63,
+      "cache_scope": "Path.home replaced only in test Python processes with temporary user root; active skills unchanged"
+    },
+    {
+      "name": "shared-apktool",
+      "exit_code": 0,
+      "checks": 19,
+      "cache_scope": "Path.home replaced only in test Python processes with temporary user root; active skills unchanged"
+    },
+    {
+      "name": "rea",
+      "exit_code": 0,
+      "checks": 9,
+      "cache_scope": "Existing REA runtime read; synthetic local case"
+    }
+  ],
+  "independent_forward_use": {
+    "status": "passed_with_limits",
+    "successful_command_checks": 27,
+    "test_assumptions_corrected": 1,
+    "definitions_installed": 5,
+    "definitions_reused": 1,
+    "repair_count": 0,
+    "repeat_installed": 0,
+    "repeat_repaired": 0,
+    "existing_user_files_preserved": true,
+    "definition_hashes_unchanged_on_repeat": true,
+    "core_connection_doctor": true,
+    "registry_catalogue_query": true,
+    "registry_case_init_triage_verify": true,
+    "shared_provider_path": "/workspace/scratch/a00ee335a2c2/orchestrator-forward-fixture/existing-tools/vendor-tools/scripts/apktool.py",
+    "scope_denial_force_resume_checks": true,
+    "orchestrator_immutable_input_tamper_rejected": true,
+    "source_customizations_already_applied": 143,
+    "full_orchestrator_route_regression": "not run: tool.py hardcodes global home cache; fixture-local source scripts tested separately",
+    "runtimes_downloaded": false,
+    "devices_allocated": false,
+    "services_started": false,
+    "model_providers_called": false,
+    "client_registration_performed": false,
+    "persistence_scope": "fixture files only; not active host registration"
+  },
+  "privacy_review": {
+    "files_and_archive_members_scanned": 4636,
+    "pattern_candidates": 25,
+    "review": "Candidates are public upstream test fixtures, synthetic tokens and instructional JWT examples; no matching personal runtime credentials were found. Pattern scan is not a proof of absence of every possible secret."
+  },
+  "limits": [
+    "No real user application or Android device was tested.",
+    "Artemis device/model, Limrun access, all optional catalogue tools and paid providers were not tested.",
+    "REA real local artifact queries and failure reporting were tested; owned subprocess readiness is false in this host, so JADX and isolated JS worker analysis remain blocked.",
+    "PowerShell source is included; PowerShell execution was not available for the current tests.",
+    "Forward-use test did not run route because source adapter uses default home cache; separate current core45/scope63/shared19 suites ran with test-only Python Path.home instrumentation and temporary caches.",
+    "Low-level Reverse Skill case-guard validates scope. Input and evidence hashes are enforced at the orchestrator/review layers.",
+    "Installing files does not itself register a plugin or tool in an arbitrary hosted AI session.",
+    "Runtime caches, the separate Android work kit, SDK images, account credentials and active devices are not included."
+  ],
+  "test_scope_note": "Counts refer to different test layers and may overlap; do not add them as independent coverage guarantees."
+}

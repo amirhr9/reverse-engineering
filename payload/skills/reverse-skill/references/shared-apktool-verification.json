@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "checks_passed": 19,
+  "checks": [
+    "missing provider fails without legacy fallback",
+    "resolve by frontmatter across renamed folders and spaces",
+    "preserve argument boundaries and framework options",
+    "propagate provider failure exit code",
+    "duplicate providers fail explicitly",
+    "skills/scripts/bootstrap-reverse.sh: delegates restoration to provider",
+    "kali/scripts/bootstrap-reverse.sh: delegates restoration to provider",
+    "read-only discovery rejects corrupt cache",
+    "read-only probe neither downloads nor replaces cache",
+    "real provider refuses corrupt JAR through shared bridge",
+    "native inventory reports corrupt cache unavailable without restoring it",
+    "skills/scripts/bootstrap-reverse.sh: shell syntax",
+    "kali/scripts/bootstrap-reverse.sh: shell syntax",
+    "skills/scripts/refresh-tool-index.sh: shell syntax",
+    "kali/scripts/lib/tool-discovery.sh: shell syntax",
+    "skills/apk-reverse/scripts/decode.sh: shell syntax",
+    "skills/apk-reverse/scripts/rebuild-sign-install.sh: shell syntax",
+    "six concurrent cold-cache restorations produce one complete source",
+    "repair partial source cache even when completion marker remains"
+  ],
+  "device_test_performed": false,
+  "powershell_executed": false,
+  "checked_at": "2026-10-09T05:53:06.625416+00:00",
+  "bundle_sha256": "882066e60327f7855d1bcf4f0528f5adacf2e0e73f984af310009c7263b9d587",
+  "customization": "task-inputs-v1+shared-apktool-v1",
+  "regressions": {
+    "reverse_workflow": {
+      "passed": 27,
+      "engines": [
+        "bash"
+      ]
+    },
+    "orchestrator_self_check": {
+      "passed": 37
+    },
+    "routing": {
+      "passed": 178,
+      "default_root_check": "passed"
+    },
+    "bootstrap_manifest": "passed",
+    "skill_metadata_validation": "passed for all three skills",
+    "changed_source_hashes": "all 141 correct"
+  },
+  "forward_use": {
+    "fixture": "com.openai.androidqa",
+    "input_sha256": "7769e4dee477a4adf36f0b150fc1a2c0e5df31a90a8621b9b9b9fe591b552b11",
+    "fixture_repairs": [
+      "Add usesFramework.ids [1] to disposable apktool.yml",
+      "Change disposable manifest theme from @style/Theme.Material.Light.NoActionBar to @android:style/Theme.Material.Light.NoActionBar"
+    ],
+    "original_input_modified": false,
+    "initial_failures_preserved": [
+      "Fixture framework/theme build failure",
+      "Concurrent restoration race before source locking fix"
+    ],
+    "final_concurrent_rebuild": "passed through native bridge and orchestrator",
+    "apk_sha256": "008128d882ed6958987364aa990dab9c45dcace836bfd9d9241c1e25bab94407",
+    "outputs_byte_identical": true,
+    "unsigned_apk_bytes": 2461,
+    "smali_roundtrip": "Both smali files identical",
+    "evidence_verification": {
+      "status": "passed",
+      "checked": 25,
+      "errors": []
+    },
+    "native_command": {
+      "argv": [
+        "python3",
+        "/root/.codex/skills/remote-skills/skill-6ac71d2043388191bfba8ef78aa22006/scripts/tool.py",
+        "apktool",
+        "--",
+        "b",
+        "/workspace/scratch/e474e2e308da/apktool-unification/forward-use/native-decode/apktool",
+        "-o",
+        "/workspace/scratch/e474e2e308da/apktool-unification/forward-use/native-rebuilt-final-unsigned.apk",
+        "-p",
+        "/workspace/scratch/e474e2e308da/apktool-unification/forward-use/native-java-home/.local/share/apktool/framework"
+      ],
+      "exit": 0
+    },
+    "orchestrator_final_attempt": {
+      "started_at": "2026-10-09T05:50:28.732922+00:00",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/root/.codex/skills/remote-skills/skill-6ac71d2043388191bfba8ef78aa22006/scripts/tool.py",
+        "apktool",
+        "b",
+        "/workspace/scratch/e474e2e308da/apktool-unification/forward-use/work/orchestrated-apk/analysis/decoded-001",
+        "-o",
+        "/workspace/scratch/e474e2e308da/apktool-unification/forward-use/work/orchestrated-apk/artifacts/rebuilt-004-unsigned.apk",
+        "-p",
+        "/workspace/scratch/e474e2e308da/apktool-unification/forward-use/work/orchestrated-apk/analysis/frameworks"
+      ],
+      "timeout_seconds": 600,
+      "cwd": "/workspace/scratch/e474e2e308da/apktool-unification/forward-use/work/orchestrated-apk",
+      "stdout": "runs/build-004/stdout.txt",
+      "stderr": "runs/build-004/stderr.txt",
+      "returncode": 0,
+      "ended_at": "2026-10-09T05:50:29.252409+00:00",
+      "evidence_ids": [
+        "E-023",
+        "E-024"
+      ]
+    },
+    "archive_checks": [
+      {
+        "path": "/workspace/scratch/e474e2e308da/apktool-unification/forward-use/native-rebuilt-final-unsigned.apk",
+        "bytes": 2461,
+        "sha256": "008128d882ed6958987364aa990dab9c45dcace836bfd9d9241c1e25bab94407",
+        "crc_error": null,
+        "entry_sha256": {
+          "AndroidManifest.xml": "f7f246c9f6fd6aa9789394cdec08ad833c689f08283d19871e8d7cd1c65d7f48",
+          "classes.dex": "42153064bff98f314855c2be59bc09b159c49b5db0ba7b2ce570569ca421e651"
+        }
+      },
+      {
+        "path": "/workspace/scratch/e474e2e308da/apktool-unification/forward-use/work/orchestrated-apk/artifacts/rebuilt-004-unsigned.apk",
+        "bytes": 2461,
+        "sha256": "008128d882ed6958987364aa990dab9c45dcace836bfd9d9241c1e25bab94407",
+        "crc_error": null,
+        "entry_sha256": {
+          "AndroidManifest.xml": "f7f246c9f6fd6aa9789394cdec08ad833c689f08283d19871e8d7cd1c65d7f48",
+          "classes.dex": "42153064bff98f314855c2be59bc09b159c49b5db0ba7b2ce570569ca421e651"
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Native PowerShell routes were revised but not executed in this update",
+    "No signing, installation or Android device execution",
+    "Used an existing checksum-verified official JAR; network download restoration was not repeated"
+  ],
+  "scope_policy_superseded_by": "scope-policy-verification.json"
+}

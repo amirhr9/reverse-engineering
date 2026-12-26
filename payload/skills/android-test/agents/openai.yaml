@@ -1,0 +1,14 @@
+interface:
+  display_name: تست اندروید
+  short_description: آزمایش APK و بررسی کرش با agent-device
+  default_prompt: با $android-test این APK را اجرا کن، سناریوهای اصلی را آزمایش کن
+    و شواهد خطا را گزارش بده.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,190 @@
+{
+  "checked_at": "2026-10-08T08:07:41.874158+00:00",
+  "customization": "task-inputs-v1",
+  "bundle_sha256": "678aa4863ae0b923990608f6d49e4f8018ea77d31cc4e51294b55fbb9268d3bb",
+  "changed_source_files": 128,
+  "internal_permission_gate": false,
+  "automatic_activation": false,
+  "checks": {
+    "adapter_validation": "passed",
+    "source_integrity": "passed",
+    "source_restoration": "passed",
+    "all_changed_file_hashes": "passed",
+    "entry_contract": "passed",
+    "guide_frontmatter": {
+      "status": "passed",
+      "count": 89
+    },
+    "license_notices": {
+      "status": "unchanged",
+      "count": 3
+    },
+    "upstream_regression_suites": [
+      {
+        "name": "bash-routing",
+        "exit_code": 0,
+        "seconds": 6.0,
+        "summary": [
+          "=== Bash routing benchmark | 178 cases ===",
+          "[PASS] default root -> caller project",
+          "TOTAL=178 PASS=178 FAIL=0",
+          "OVERALL: ALL PASS (178 routing cases + default-root regression)"
+        ]
+      },
+      {
+        "name": "bash-bootstrap-manifest",
+        "exit_code": 0,
+        "seconds": 2.6,
+        "summary": [
+          "bootstrap manifest source regression passed"
+        ]
+      },
+      {
+        "name": "bash-workflow",
+        "exit_code": 0,
+        "seconds": 0.1,
+        "summary": [
+          "[Test 3] case-guard.sh accepts valid scope",
+          "[Test 4] case-guard.sh rejects invalid network mode",
+          "[Test 5] case-guard ignores legacy permission metadata",
+          "TOTAL=5 PASS=5 FAIL=0",
+          "=== All Bash Workflow Tests Passed ==="
+        ]
+      },
+      {
+        "name": "case-review",
+        "exit_code": 0,
+        "seconds": 0.1,
+        "summary": [
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 8 tests in 0.008s",
+          "",
+          "OK"
+        ]
+      },
+      {
+        "name": "powershell-routing",
+        "exit_code": 0,
+        "seconds": 59.8,
+        "summary": [
+          "PASS=178",
+          "FAIL=0",
+          "QUICK=False",
+          "LogDir=/tmp/rs-routing-test-20261008-085856",
+          "OVERALL: ALL PASS (178)"
+        ]
+      },
+      {
+        "name": "powershell-coherence",
+        "exit_code": 0,
+        "seconds": 12.5,
+        "summary": [
+          "[OK] BSC kernel detect-only id",
+          "[OK] BSC not third master workflow",
+          "[OK] BSC no bypass tutorial",
+          "Scratch=/tmp/rs-verify-20261008085956",
+          "ALL ROUTING COHERENCE CHECKS PASSED"
+        ]
+      },
+      {
+        "name": "powershell-smoke",
+        "exit_code": 0,
+        "seconds": 15.8,
+        "summary": [
+          "PARSE ok=12 fail=0",
+          "ROUTE ok=9 fail=0 / 9",
+          "FAIL_COUNT=0",
+          "LogDir=/workspace/scratch/e474e2e308da/reverse-checks/smoke",
+          "OVERALL: ALL PASS"
+        ]
+      }
+    ],
+    "case_workflow": {
+      "status": "PASS",
+      "checks_passed": 47,
+      "engines": [
+        "bash",
+        "powershell"
+      ],
+      "checks": [
+        "bash: initialize local without permission arguments",
+        "bash: legacy CLI permission arguments are no-ops",
+        "bash: local legacy state None ignored",
+        "bash: local legacy state pending ignored",
+        "bash: local legacy state denied ignored",
+        "bash: local legacy state unknown ignored",
+        "bash: local legacy state malformed ignored",
+        "bash: local legacy state granted ignored",
+        "bash: invalid network input diagnosed",
+        "bash: missing task inputs diagnosed",
+        "bash: initialize network without permission arguments",
+        "bash: legacy CLI permission arguments are no-ops",
+        "bash: network legacy state None ignored",
+        "bash: network legacy state pending ignored",
+        "bash: network legacy state denied ignored",
+        "bash: network legacy state unknown ignored",
+        "bash: network legacy state malformed ignored",
+        "bash: network legacy state granted ignored",
+        "bash: invalid network input diagnosed",
+        "bash: missing task inputs diagnosed",
+        "powershell: initialize local without permission arguments",
+        "powershell: legacy CLI permission arguments are no-ops",
+        "powershell: local legacy state None ignored",
+        "powershell: local legacy state pending ignored",
+        "powershell: local legacy state denied ignored",
+        "powershell: local legacy state unknown ignored",
+        "powershell: local legacy state malformed ignored",
+        "powershell: local legacy state granted ignored",
+        "powershell: invalid network input diagnosed",
+        "powershell: missing task inputs diagnosed",
+        "powershell: initialize network without permission arguments",
+        "powershell: legacy CLI permission arguments are no-ops",
+        "powershell: network legacy state None ignored",
+        "powershell: network legacy state pending ignored",
+        "powershell: network legacy state denied ignored",
+        "powershell: network legacy state unknown ignored",
+        "powershell: network legacy state malformed ignored",
+        "powershell: network legacy state granted ignored",
+        "powershell: invalid network input diagnosed",
+        "powershell: missing task inputs diagnosed",
+        "strict hash/evidence review: legacy state None ignored",
+        "strict hash/evidence review: legacy state pending ignored",
+        "strict hash/evidence review: legacy state denied ignored",
+        "strict hash/evidence review: legacy state unknown ignored",
+        "strict hash/evidence review: legacy state malformed ignored",
+        "strict hash/evidence review: legacy state granted ignored",
+        "strict evidence review detects changed artifact hash"
+      ]
+    },
+    "powershell_p0": {
+      "exit_code": 0,
+      "seconds": 38.2,
+      "summary": [
+        "     | with a letter or number; path separators, dot segments, trailing",
+        "     | dots/spaces, control characters, and wildcard characters are not allowed.",
+        "[OK] case-init rejects unsafe CaseName 'case.'",
+        "=== TEST-P0 SUMMARY ===",
+        "FAIL_COUNT=0",
+        "ScratchDir=/workspace/scratch/e474e2e308da/reverse-checks/p0-portable",
+        "OVERALL: ALL PASS"
+      ]
+    },
+    "independent_forward_use": {
+      "status": "passed",
+      "route": "R0",
+      "case_init_exit": 0,
+      "guard_exit": 0,
+      "fresh_case_review": "WARN: evidence.empty, report.missing",
+      "fresh_case_strict_review": "FAIL: evidence.empty, report.missing",
+      "network_contact": false,
+      "temporary_project_cleaned": true
+    }
+  },
+  "not_tested": [
+    "Native Windows cmd.exe quote-loss regression (Windows-only; skipped on Linux)",
+    "Specialist reverse-engineering tools and real target analysis; supplied per task"
+  ],
+  "historical_only": true,
+  "superseded_by": "scope-policy-verification.json"
+}

@@ -1,0 +1,3 @@
+import React, {useState} from 'react';
+import {View, Text, TextInput, Button} from 'react-native';
+export default function App(){const [name,setName]=useState('');const [result,setResult]=useState('Ready');return <View style={{flex:1,justifyContent:'center',padding:24,gap:16}}><Text style={{fontSize:24}}>Snack Automation QA</Text><TextInput accessibilityLabel='QA name' placeholder='Enter test name' value={name} onChangeText={setName} style={{borderWidth:1,padding:12}}/><Button title='Verify' onPress={()=>setResult(name.trim() ? 'Hello '+name.trim() : 'Name required')}/><Text accessibilityRole='status'>{result}</Text></View>;}

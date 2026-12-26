@@ -1,0 +1,94 @@
+{
+  "host": "linux-x86_64",
+  "agent_device_version": "0.21.20",
+  "avd": "Work_Android_30",
+  "packages": [
+    {
+      "name": "emulator-linux.zip",
+      "url": "https://dl.google.com/android/repository/emulator-linux_x64-16428233.zip",
+      "sha1": "cd7362ea55dfb86a418958138dc396e74165dd01",
+      "size": 349654171,
+      "destination": ".",
+      "sha256": "b08fc43d8608d2955f607f1b287beb525041e730086bdca3af152accac3af9c1",
+      "installed_check": "emulator/source.properties"
+    },
+    {
+      "name": "commandline-tools.zip",
+      "url": "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip",
+      "sha1": "d313adb7aedccf6cf0cfca51ec180f0059f5f8f8",
+      "size": 153607504,
+      "destination": "cmdline-tools",
+      "rename": [
+        "cmdline-tools/cmdline-tools",
+        "cmdline-tools/12.0"
+      ],
+      "sha256": "2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258",
+      "installed_check": "cmdline-tools/12.0/source.properties"
+    },
+    {
+      "name": "android-30-google-apis.zip",
+      "url": "https://dl.google.com/android/repository/sys-img/google_apis/x86_64-30_r16.zip",
+      "sha1": "6ae21030eaadc041078444d3798e4b399f3e787d",
+      "size": 1438186618,
+      "destination": "system-images/android-30/google_apis",
+      "sha256": "daae27654be74ae83a484daea4db2c0c77b4f4ad661a645bd5f36d96ce03e4d5",
+      "installed_check": "system-images/android-30/google_apis/x86_64/source.properties",
+      "parts": [
+        {
+          "name": "android-30-google-apis.zip.part01",
+          "size": 402653184,
+          "sha256": "611ff7b00a3f24ca6a5781f2285272c8b001881f0ef01efc0bef96f31d9eb35f"
+        },
+        {
+          "name": "android-30-google-apis.zip.part02",
+          "size": 402653184,
+          "sha256": "3e9eb97317869adf58fabe549bddbe39794ea01a18040da6ee9276df7718cbe2"
+        },
+        {
+          "name": "android-30-google-apis.zip.part03",
+          "size": 402653184,
+          "sha256": "39fac4651a209fcd0b01505564519f6177a85c355854ad5cb3d3d42f522fba94"
+        },
+        {
+          "name": "android-30-google-apis.zip.part04",
+          "size": 230227066,
+          "sha256": "cf1153625a6625c71c65051585153b4b83f8b31b3b7dc4edebd8bd69f22a6727"
+        }
+      ]
+    },
+    {
+      "name": "build-tools-35.zip",
+      "url": "https://dl.google.com/android/repository/build-tools_r35_linux.zip",
+      "sha1": "2cfaa0bbb2336e9ec18ed3ecea84fa2e2af607bc",
+      "size": 61958799,
+      "destination": "build-tools",
+      "rename": [
+        "build-tools/android-15",
+        "build-tools/35.0.0"
+      ],
+      "installed_check": "build-tools/35.0.0/source.properties",
+      "sha256": "bd3a4966912eb8b30ed0d00b0cda6b6543b949d5ffe00bea54c04c81e1561d88"
+    },
+    {
+      "name": "platform-30.zip",
+      "url": "https://dl.google.com/android/repository/platform-30_r03.zip",
+      "sha1": "e7c6280901dcfa511af098d67dd88c4dfcbc6ea2",
+      "size": 52328361,
+      "destination": "platforms",
+      "rename": [
+        "platforms/android-11",
+        "platforms/android-30"
+      ],
+      "installed_check": "platforms/android-30/source.properties",
+      "sha256": "f3f5b75744dbf6ee6ed3e8174a71e513bfee502d0bc3463ea97e517bff68d84e"
+    }
+  ],
+  "native_dependency": {
+    "name": "libxkbfile1-noble-amd64.deb",
+    "url": "https://snapshot.ubuntu.com/ubuntu/20260828T000000Z/pool/main/libx/libxkbfile/libxkbfile1_1.1.0-1build4_amd64.deb",
+    "sha256": "22ac5b7dca740e606261cebdfaf1a07738e92ad3d123570694374ddb4d5afea2",
+    "size": 70010,
+    "distribution": "ubuntu",
+    "version": "24.04"
+  }
+}

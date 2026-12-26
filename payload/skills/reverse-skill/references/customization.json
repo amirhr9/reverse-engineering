@@ -1,0 +1,749 @@
+{
+  "revision": "task-inputs-v1+shared-apktool-v1+scope-policy-v2",
+  "base_commit": "cab634bd855fc287f6e420c1f36fd1a6b9245960",
+  "legacy_arguments": "auth-status and auth-granted record established task authorization; denials honored",
+  "host_controls": "unchanged",
+  "third_party_licenses": "preserved",
+  "changes": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "before_sha256": "00ce249dc850a5613165d0b565b13f0175a8fcebf18fd0fd6b2668022a752688",
+      "after_sha256": "7350b367c9bc0b8a302215e330bdabff499bdf4410baa01d916758fc25b5a540"
+    },
+    {
+      "path": ".github/workflows/macos-bash-compat.yml",
+      "before_sha256": "004f49cebab9a1e103fd7929176241e58e275c2a71959d94f7b5e5306e7351b8",
+      "after_sha256": "8f8c0126fa65d619532ed3f51709b8f6ec4b9f74fce73908e79e8db1eedda40f"
+    },
+    {
+      "path": "AGENTS.md",
+      "before_sha256": "b9c820457f8a7e40b81c1765fb45fe3de7e4862304b42e641003e7bc9ce6ae8b",
+      "after_sha256": "7a48228d6f694877c87f271e964db8a7780646a9d0653fb09a582438af20c21e"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "before_sha256": "6dbcf9b6502b5d777b1c77ff7d3cb515f5861680bc7755bcccee118b82e6f33b",
+      "after_sha256": "02ef57a8f6e605c6274e1af5dc13a21841e3b170f2d6d98fd0d6e45ed7538c11"
+    },
+    {
+      "path": "CLAUDE.md",
+      "before_sha256": "68327328e8be8a3ff9a4956f4f5763b3b0f91374eb43fbad15a8d34598a8e0a4",
+      "after_sha256": "fe7b663a610e597dcf675b87537b38f96270039d95a487c995524cc4a3962880"
+    },
+    {
+      "path": "README.md",
+      "before_sha256": "901928f1cf058e43c8bc38586a21681bc301589e24e744f114d49859b2934910",
+      "after_sha256": "ea9d7cd994ba3bd4ff4da276215569d2ed534196d84d7d66551d99df3c138a40"
+    },
+    {
+      "path": "README_AI.md",
+      "before_sha256": "f0e2ad824234b3eb89196b3b202fbb075b5e006801443d22e4e8dd3a9be8d4c8",
+      "after_sha256": "69ff9e70d01ba5a8f571fe6f99df3c5f95e48031eb348786b03ed25a7414c2f9"
+    },
+    {
+      "path": "README_zh.md",
+      "before_sha256": "db35b6e74c2a0ee2288f8985c89b7005e42725b626a3eb7b46d8d648e9be374b",
+      "after_sha256": "bf032471ca9e4a71afd3c21f5efba658c18f8eb506e83da15833d7875581ac4b"
+    },
+    {
+      "path": "RULES.md",
+      "before_sha256": "83132f6a77ac86949b4927c7794c3439a0c1fc325be9f40a68ef85c6da427918",
+      "after_sha256": "b75ee9697e8bbf30d9cf36466feaa8f3b8244c98453c9db5a81811a2773e858c"
+    },
+    {
+      "path": "RULES_zh.md",
+      "before_sha256": "896e86d5c04356de18380c88bbcaba399b705a5c13edbdf5a9b852c4e9277e8f",
+      "after_sha256": "4b66637b8b22a99cd40c7dd673605911b565b024ca34c51618d600305968f6e4"
+    },
+    {
+      "path": "docs/OVERVIEW_zh.md",
+      "before_sha256": "695cda92d81dc7c1e3eaf292ed793ddf9c36cbb294fb1a8b2c2e08f0529379cf",
+      "after_sha256": "f2821d0f08f96d12905c4e23969c9e5753496f7920242b61aaa627a3d3834c57"
+    },
+    {
+      "path": "docs/RELEASE-CHECKLIST.md",
+      "before_sha256": "3951ff10f24ac1a5024a91aacfd10c628b489ad2c9043dc72646f31cf6e2ac35",
+      "after_sha256": "02be6a4e8c62517636b2669c7c9515cce6ff9f3c2767b8f501436afdb9b02b9b"
+    },
+    {
+      "path": "docs/RELEASE_NOTES_v1.0.0.md",
+      "before_sha256": "f7c96ea0158801a4136d4c7f30e3ef5162aa5690a0d590945ff6c4a6655f0416",
+      "after_sha256": "31ce989dceccd480963cec26a6822c0f70e65770fef1aa7208845660216f3ea3"
+    },
+    {
+      "path": "docs/SECURITY-REVIEW-2026-09-03.md",
+      "before_sha256": "7b9b3ef5dceec1dbf7bd00791e5e154968e01af6ee20745397ecd94b7a836863",
+      "after_sha256": "481356f7178ba38cb1d6a3c7d3d42346cdd98ade372e799ddd30ffa2222f8c11"
+    },
+    {
+      "path": "docs/platforms/linux.md",
+      "before_sha256": "cbf4cb820e6a748a06b9d1dc5e0c752c4ce5523a0ef32ebe37ece3c889aaa6eb",
+      "after_sha256": "2caad014cb03359f8a74a31a6cd840c69d82cff47f267c0f5e72dde83854b551"
+    },
+    {
+      "path": "docs/platforms/macos.md",
+      "before_sha256": "e7008004ea8c145623474163180a17245ce97ac769c5d3b82ffb376635360e97",
+      "after_sha256": "0093e86555948a52fe53991970a9fd35f0d230c16611e534b2cee1810b584d0f"
+    },
+    {
+      "path": "examples/ctf-demo/README.md",
+      "before_sha256": "ee4d6aaa94cd8281ff2489fa6b7c00006735473de7f3c8dcf9c6a67bb4e1edd0",
+      "after_sha256": "45b634404ee026a846ddc6ce2c4befda3db5b97b095b5fcb2c62e20c52db68ad"
+    },
+    {
+      "path": "examples/ctf-demo/scope.md",
+      "before_sha256": "44f5c42b2d61650c342847f6a2f7a5813ac2d36a58911efad9ab0cfcfccebe7c",
+      "after_sha256": "d6445ee205041c0a54dcaf5833070c394db835c1986a5a36c4385461b47a8958"
+    },
+    {
+      "path": "kali/README-kali.md",
+      "before_sha256": "f3e59152b4836ca9fd9ac91ba5cf1456b3cc8c05a371c9195235b16f49539b41",
+      "after_sha256": "9c8120a1b0cc21f89ede5cf6969561701c9e04caca107aeb946cba1fc5b26fc6"
+    },
+    {
+      "path": "kali/RULES-kali.md",
+      "before_sha256": "cac7dc91de5f773184a68981e3d829ffcddcaa1c8184647c30e4475d5dc82511",
+      "after_sha256": "253dd451b85a15d96bdfb0f85a12bb8a0ae4470ac34e488d8d0d78972db54909"
+    },
+    {
+      "path": "kali/scripts/bootstrap-manifest.json",
+      "before_sha256": "6de4155573f55c748800e8dbcf94c319b3dd414b89d1426848239e1946b07727",
+      "after_sha256": "c43272e0f6f0920341291d0ee25b51d6c6826f60c56006ec9c4d8b95cc10c4e6"
+    },
+    {
+      "path": "kali/scripts/bootstrap-reverse.sh",
+      "before_sha256": "02b5a96ffb2a1bbe6591ca4d1cbc249a466384cab872ce9df404632c34796486",
+      "after_sha256": "302a6c84a971b7becf72af63e57503040f8fe766f547cb72e408c1abe6713ca7"
+    },
+    {
+      "path": "kali/scripts/lib/tool-discovery.sh",
+      "before_sha256": "931f418e9aa315f2a171fe3e2efc9a1e72ee07d1b1ce422b52389841ccc9667e",
+      "after_sha256": "ba30925418253bc99e5e53820ac4c41ed4911826825eca17a24ac9fe279b4513"
+    },
+    {
+      "path": "plugins/reverse-skill/skills/reverse-skill-router/SKILL.md",
+      "before_sha256": "9991b8b028b30362f49f90f28093a14a24fc0091993bd49bcea7693fe4f6a435",
+      "after_sha256": "0c50513990fd710bd4093830d1367c36e395fb1d2ece6e38465277ff72c10011"
+    },
+    {
+      "path": "skills/CONTRIBUTING.md",
+      "before_sha256": "06d769624b261ae54e5dfd3eb72b38d64c021ad0dffebaa94ac46777abbd8ef9",
+      "after_sha256": "2fdc48a4b9bb29c54b6b73251077f251641b6017797014488ccf45ca5041beba"
+    },
+    {
+      "path": "skills/INDEX.md",
+      "before_sha256": "c1e6c64b891fa8cb306b892adbc8853d4fe3fa32850eebd319202a152ed1bf3d",
+      "after_sha256": "41dfdb476712b6753d44304598c69996dd7125236d56f2aa2686d708d7b96af6"
+    },
+    {
+      "path": "skills/MASTER-ROUTING.md",
+      "before_sha256": "d765ac894e6e03cf83bcdbc5506ad96679096f5adb7f13f164aa07ab6c6f39f1",
+      "after_sha256": "109559088842dc64906a0325589f80b9f9a92d13fc7f63c09625af7982eb891e"
+    },
+    {
+      "path": "skills/SKILL.md",
+      "before_sha256": "bdc1b4cf295089399ce007b03652ab2349c0b379d8be3edfc01dac16e027755e",
+      "after_sha256": "c92399e7da50f6be656a22a86c9db1757f8e6b789e29fa02852c0cb9a37b5021"
+    },
+    {
+      "path": "skills/api-security/SKILL.md",
+      "before_sha256": "ba41791abf3b05daac8726acbba996445be30cf718a756cd8fb99cb27d9861e9",
+      "after_sha256": "75d2212ad0f62d4af1165b2b26e751e2451f0b6f43b2e5cc0d8adfef017268a9"
+    },
+    {
+      "path": "skills/apk-reverse/SKILL.md",
+      "before_sha256": "9b23baecde8396b0d0b2f599e4ee1b9ec5663b97bae335624626620635fcacd3",
+      "after_sha256": "dbccde8b4d9478c5fabdab2c5a087d7b36e6f037a9f2551ce06d639804c5ddd0"
+    },
+    {
+      "path": "skills/apk-reverse/scripts/decode.ps1",
+      "before_sha256": "83a03a4ca783a206f53b07640d0c9ad26054e0d77c6dacdaf4bbeefc64ca69d7",
+      "after_sha256": "6665c289c8d081a2e481b195171692513e06d1d1f37875c443f0dd895f7f9baa"
+    },
+    {
+      "path": "skills/apk-reverse/scripts/decode.sh",
+      "before_sha256": "2fb6d214704dcb5e90f6b28024f1518f67164efa877eb3a57adb2345546d764a",
+      "after_sha256": "47ff96e91e5fe8e31bea1df08a3febb9f3c7f42d24d9a8aa23a26c21cec706e9"
+    },
+    {
+      "path": "skills/apk-reverse/scripts/rebuild-sign-install.ps1",
+      "before_sha256": "c6016aa6d156005c3196c9dc763f6abf31b94e35ba319c40674a66a8ad752f6b",
+      "after_sha256": "0285fb66bf653257e3f549001da00f1c183546833e790d5fc4837188f57e4d53"
+    },
+    {
+      "path": "skills/apk-reverse/scripts/rebuild-sign-install.sh",
+      "before_sha256": "6f403d76bc080ef136962ef09b36576467f8041ca4ef441ff9417b210f6c2bb7",
+      "after_sha256": "ce6e474b7c7d27730a7f51dcd98dd257c68bf557ba127ceed4b503cafd82830b"
+    },
+    {
+      "path": "skills/attack-chain/SKILL.md",
+      "before_sha256": "96c94609fdd5c7d9ce552128db50316ca800ba27c202e6619380cd6494a09d37",
+      "after_sha256": "f37bd31f9af9eab598e04694ec843385960b38941a2b4aa7550fcf7dd51685ec"
+    },
+    {
+      "path": "skills/attack-chain/references/lifecycle-checklist.md",
+      "before_sha256": "9a411e2f1037670cf1c3efd5ab2bb608265092d54be296effa7e0dc23bdab7e5",
+      "after_sha256": "40fd2702e715aec581c0343fbbf4fae4b1f4f09a4d0ceaee39e127ff6002b8c1"
+    },
+    {
+      "path": "skills/binary-diff/SKILL.md",
+      "before_sha256": "62254d63c40bfb15f00d3a30821714657f6742e4e787d8e6ef8a7e98e2a950f6",
+      "after_sha256": "85b728981eb3873f9ab9b189fa3016fe980852e5cf5e339f3b87a4ed31b34583"
+    },
+    {
+      "path": "skills/binary-ninja-reverse/SKILL.md",
+      "before_sha256": "257823a0e25b902ee35b8d0760bb20767af761ebbb6a8ab2e8af4b873773845c",
+      "after_sha256": "619437b780fdeabebcc75cf51733d5664bb3114a66f6f874d796265689789bb3"
+    },
+    {
+      "path": "skills/browser-extension-reverse/SKILL.md",
+      "before_sha256": "908c0bbcd53cdda04bcfd49cc610d049fdf58f0d9c9b70b65415e1f6730bc565",
+      "after_sha256": "8247074323ad37dc489627a00f774f3d92ba9210976c212b32264ab8f2c4ddd6"
+    },
+    {
+      "path": "skills/browser-extension-reverse/references/extension-analysis.md",
+      "before_sha256": "de083cc52478d265cbc19462a67c17ae7932d561dce345158bc97eddc3c2b8b5",
+      "after_sha256": "d6b6cea100f92a62a351ee8cd1f4b7446f673b73c9649ce7c9799d6d5181aaae"
+    },
+    {
+      "path": "skills/case-review/SKILL.md",
+      "before_sha256": "da9ca51e03f1b1fe3728e74cf97515c1c51b21ed96a98b834d6b3c35558a3b58",
+      "after_sha256": "a860c1028aa75565532c2b03b82ba6586f1ff57fe6ac8ee9033d3ed971fc9bb2"
+    },
+    {
+      "path": "skills/case-review/scripts/review_case.py",
+      "before_sha256": "aace3fad8514ef24aa1f1a99fed83d58eb531f8e876051b36f284e7d3704158d",
+      "after_sha256": "8e873ee2b7a7ffc8799f1ae061f20d069928a878a9268262b5ec7f7343b1d021"
+    },
+    {
+      "path": "skills/cloud-k8s/SKILL.md",
+      "before_sha256": "86fdb2c06275b3acf501ec438a8d00f1737f5f831942e80b841bec007a5d5585",
+      "after_sha256": "f18793a6ccbd0bba57b5f7421b8dc6967bf8c42d3bd3cfe54285ba09a1e324e9"
+    },
+    {
+      "path": "skills/cloud-k8s/references/k8s-cloud-checklist.md",
+      "before_sha256": "6fbaccfecc6c13e617c7916a8c923b75b7c9f38acdade1d071323bde272df8a8",
+      "after_sha256": "23dada85638e10732e3e3567ad2d30a23de33455f942205c9751b99be10ea6e9"
+    },
+    {
+      "path": "skills/code-audit/SKILL.md",
+      "before_sha256": "122dafd8682807da6ea11c81be18cc5f02afad65d306cd7aee117191e6a3ca0b",
+      "after_sha256": "154a61b64660c4fdb11fe1612faa7bcb8065c16339c5327e53692c6a780b361f"
+    },
+    {
+      "path": "skills/code-audit/references/sast-review-checklist.md",
+      "before_sha256": "3d603986a782f6ebdcb899d32bce2e668d06c19745df7a45e8fa5ccee6cf7d09",
+      "after_sha256": "db6c5d625c1e4b64161ec0ba7be01018fd27f2385041ab70cd0c216e09ce1aa1"
+    },
+    {
+      "path": "skills/ctf-sandbox/SKILL.md",
+      "before_sha256": "8aac859b40eb9b4e38c4ddfef38d3422656485d9edc34a54ca6f485cc8bad1b0",
+      "after_sha256": "cd2ee0ce5c5ea1e4a5330db7803107e0a70a8e310dbc0a00f7e95264ee0a6017"
+    },
+    {
+      "path": "skills/database-security/SKILL.md",
+      "before_sha256": "b052ce09f400b8ea1fc4898d2c1c0e6c52ac5429d5ccd11518a057ce2ebf086a",
+      "after_sha256": "d2b4eb62a26140be39b0a6a06150d532352b8c58fcb21b9f978456da08884398"
+    },
+    {
+      "path": "skills/database-security/references/db-misconfig-checklist.md",
+      "before_sha256": "02d2ed1d19c906986c0860cb9830fa5642a686b0f0961363967e7d3c0ea8175b",
+      "after_sha256": "2bfc02fcca90f56ff83f81a0465725ee69c39f67171347dbd8fba6cf6dec0fb1"
+    },
+    {
+      "path": "skills/digital-forensics/SKILL.md",
+      "before_sha256": "e07f637660fc59b2ddb6ebe3c4f8e0c9f6df9ed16990ed81d5f5e8212837dd0d",
+      "after_sha256": "6ab8f2f1d6933bee29af1c26ffc18616e370ab4f6c50ca8b4f5cfa0b9836f3b1"
+    },
+    {
+      "path": "skills/digital-forensics/references/forensics-triage.md",
+      "before_sha256": "a426cc4c063b9a670c9f4bfb9391c9eaf5f3408c559aebcce57b6fc094afedc7",
+      "after_sha256": "db96e344cc5c4cc05269625aab8406ce394b66aff1ae5ae3edd50bf8f2ce8be8"
+    },
+    {
+      "path": "skills/docs-generator/references/security-report-templates.md",
+      "before_sha256": "b4093349a1e44a52026928f896f01afdd70826dcbc388acba938339628e65a11",
+      "after_sha256": "ad383695c01e46402fe0a927dc18c857f0284a180b1bfdc3af65d7351e7632ee"
+    },
+    {
+      "path": "skills/docs-generator/references/vendor-report-rules.md",
+      "before_sha256": "7a9f3c6de3e53d8c403d6728285402d1d7dd7b0239f91a915298bbf2bd6856a7",
+      "after_sha256": "ecbb72009f70cc1fdb353a6d97b64ff5510a33edd345ee887e8a33f8496f2b7f"
+    },
+    {
+      "path": "skills/edr-bypass-re/SKILL.md",
+      "before_sha256": "aec103f818c88937aa360246d76eaa261b96e3e83464eb7f86f96bd8aa04cdb5",
+      "after_sha256": "1d9ae31174317c7e073645b7e7aa48d9bcbbf22ee41ee9bff92b73011ae31886"
+    },
+    {
+      "path": "skills/edr-bypass-re/references/hook-survey.md",
+      "before_sha256": "2f1774bb16ff99d55cc5c36d17ff79d84ba3b004b4b88e68383116b98daae73f",
+      "after_sha256": "3df173964cd01c9861721e3a2eba72ef87571296408f9cfc0ce9ae26187bf643"
+    },
+    {
+      "path": "skills/edr-bypass-re/references/telemetry-blinding.md",
+      "before_sha256": "7cccbcd5fa6fafdbf611070164788c2455976b2adda0e4f178b407e5bef7105f",
+      "after_sha256": "6b186bc985bdbdac6cf023adaed877cd015728a3743433fe39744684a3c6085b"
+    },
+    {
+      "path": "skills/edr-bypass-re/references/unhook-techniques.md",
+      "before_sha256": "96b9d4576ac05f66d3f5bb9b6033c7017c6038d431fe4ba45d9ab67622c27d3c",
+      "after_sha256": "4037f9222e0db518a81545ffdea2b1d180bff42426fa144a355557365232bfdf"
+    },
+    {
+      "path": "skills/email-security/SKILL.md",
+      "before_sha256": "fb881515775900b21a6d1266b20d60a21bfe992279a6bf8c4411a71e1a9efa63",
+      "after_sha256": "993b3d0ab194dae1da2b48fa137c6ee998b4cbf11764f9eda9392d71449319c2"
+    },
+    {
+      "path": "skills/email-security/references/email-auth-checklist.md",
+      "before_sha256": "6a48fdb41311ad9caff4d234aba7a89ffcaa4497614d21dba0974b258b742ee5",
+      "after_sha256": "7514ec5ceab146909fe55f78266177bc84f94f6da14eeb18b7a68a999841920e"
+    },
+    {
+      "path": "skills/field-journal/2026-07-05_dsl-vm-captcha-reverse.md",
+      "before_sha256": "8734cdf9d26d0f5b74f8cfe8d0660ba4893e6d2bd261e9bf67906728bdc0f4c4",
+      "after_sha256": "54a0db98f3d44096b7ca4ccc22ec39ee545c72ba2c6d0aa30e94f2e97a2779c0"
+    },
+    {
+      "path": "skills/field-journal/2026-07-18_gin-juice-client-friction.md",
+      "before_sha256": "8e595445e543537fb14a78c8c68616bd644596099c7da598f1d781abb77942e9",
+      "after_sha256": "03ce37afe5b43b6b529c7c109350822a93746cdaf06c1bf1f4f3ac2a716cba6e"
+    },
+    {
+      "path": "skills/field-journal/2026-08-08_client-neutral-structured-routing-pr-integration.md",
+      "before_sha256": "ac0a177339a30b4915577da25955c7c71410c2f998d3c416944e31328b407405",
+      "after_sha256": "2251b47628785936ba66b92481cc305fa3943b41db9e047a43eb99ef5f987272"
+    },
+    {
+      "path": "skills/field-journal/precedent-auth.md",
+      "before_sha256": "7bf882239aa23e7ba961f2c438ef5a3132c35a95ac1193a261c96223b70ee047",
+      "after_sha256": "2fb8f7eda7a838f5967cc9a7546ca1ee787ea89d1907d5611895f6b94c24ed09"
+    },
+    {
+      "path": "skills/field-journal/precedent-pentest.md",
+      "before_sha256": "80fabd62390057329c48334f3b5987b265b9864a5a6c029419865247b0dadca5",
+      "after_sha256": "9216c10258eb095d2deee225768e4ffa0ea487a53874fab5178edc1fd2c22e49"
+    },
+    {
+      "path": "skills/field-journal/precedent-reverse.md",
+      "before_sha256": "48dc691f86ba39aa97c375850da977867e4f5bb74c56861cdcae22994357307a",
+      "after_sha256": "62d738581c71690ead8dc5a3ae209af667ebaaf537205a0c1e81b7fde6ca39b9"
+    },
+    {
+      "path": "skills/firmware-pentest/SKILL.md",
+      "before_sha256": "803512f2a83e1bc5731bab71dcce1f7d27a237a7b298e125c397e5d226feecd3",
+      "after_sha256": "e11c95598fca777f4d6f08c8742e369a42f18fb261dcc5ed82bf1ec6e748d6d3"
+    },
+    {
+      "path": "skills/ghidra-reverse/SKILL.md",
+      "before_sha256": "f71acac4668b0320ce9f9768bb7cacc200b75140f1bab051982c8c5c3d3869b7",
+      "after_sha256": "5e3c03dcf40e05a34d1b9e05957fdb2e5a1074177af7e71210bf63e15c9adc32"
+    },
+    {
+      "path": "skills/ghidra-reverse/references/ghidra-cheatsheet.md",
+      "before_sha256": "bd6fb357f9441f3657dff868d9b9a58db7d9f47d7220e5f8839e4c67276cdd1a",
+      "after_sha256": "96f457d8ad4ce8fa7930a350790679be8c8bbbb84501150a9e01533bfc98bfae"
+    },
+    {
+      "path": "skills/go-rust-reverse/SKILL.md",
+      "before_sha256": "e5037d0ec42f8c8ae5c11b8429ce5ba83fac11cccbecf3bccbfc99df4861139c",
+      "after_sha256": "3ca1241d65d5efcc92e764cd4aa74cf84272d1a71eaa5ad0340a611544514c0b"
+    },
+    {
+      "path": "skills/go-rust-reverse/references/go-rust-notes.md",
+      "before_sha256": "661c71d7082d611fb969ecbc35f3301aceb1da15933a89313000088b0d599b64",
+      "after_sha256": "e616fec24940eb8aff59caed6fc37a39c9e759fe3fa35afd77e8e5ff1b90bd93"
+    },
+    {
+      "path": "skills/hardware-security/SKILL.md",
+      "before_sha256": "0c983618e13278817303ab96d32ada26e5f058afc778106b45672fbb04b0ec3c",
+      "after_sha256": "0549fd16e4a9c080225646863a4e666f3f9637caff8e9da4c23f29f444ed3785"
+    },
+    {
+      "path": "skills/hardware-security/references/debug-interface-triage.md",
+      "before_sha256": "e74f1cb8c9ad43f4c1f82a0422a958d7c9230b285ffa02dac27554e2db95f62b",
+      "after_sha256": "8d4e22655449172791fd6e26188d14bd70c03bf57417ae28796fe9cb5a85e2f2"
+    },
+    {
+      "path": "skills/ida-reverse/SKILL.md",
+      "before_sha256": "c6103d51f982158668587851feb5f6ce98172a4e0c9feb49df52e91561ad39be",
+      "after_sha256": "d9273a372ff263200531d56483415a886594d61c83b5e085e589eac8b2e1840d"
+    },
+    {
+      "path": "skills/identity-federation/SKILL.md",
+      "before_sha256": "673e4222ed9c06fd9e03fac7ce8b015ff21a93765b236138539081c10e3ced24",
+      "after_sha256": "7dabc58fa9f2a8e0d1f2c43d80433ee94fd1f8866f2253bd6244a371b2299403"
+    },
+    {
+      "path": "skills/identity-federation/references/sso-flow-checklist.md",
+      "before_sha256": "33c61fe6b7bde7aae5ab60c11b2132d71dd5dcaec060ea0111b3f121a7542b73",
+      "after_sha256": "7e3e64efaa0c8abfbb14c80dfaa9b25dca6ba88f38317b7a97ebf1ebe8e4b887"
+    },
+    {
+      "path": "skills/js-reverse/SKILL.md",
+      "before_sha256": "ba6379bb85d2f9d80c9b418867d9c4be810f8681db1f74098264fbd04d118dc8",
+      "after_sha256": "8e849e117a037b11b82286af2475d56b0d465bbe0ce16d55be95c88af1b7a876"
+    },
+    {
+      "path": "skills/llm-security/SKILL.md",
+      "before_sha256": "141ef901d5a070ddcd633f1a07717ba1b4eb8bbe0db4dd2f44429d65d1aece39",
+      "after_sha256": "7c3dacdca893b1dd7101202a6cfc24add8eca89eb117d8c8504fed0236dff31b"
+    },
+    {
+      "path": "skills/llm-security/references/agent-obedience-engineering.md",
+      "before_sha256": "f343a827fb96206a41a6e5c371931e13eb4194ed3f06c18fab5a1370da4dd942",
+      "after_sha256": "fc2145575d24eaee6fc1e4eea17d41271143e6f042a198f62d266ef1caf68e1d"
+    },
+    {
+      "path": "skills/macos-reverse/SKILL.md",
+      "before_sha256": "727633a83f01000977d3eecd93fb77324ea082f0207c9fd1b532ae315e01e1ec",
+      "after_sha256": "e00bd940256364f718d52a98542257a72a1bfdbc2149213ee31349179355b07e"
+    },
+    {
+      "path": "skills/macos-reverse/references/macho-triage.md",
+      "before_sha256": "cdf5ae1803f16043618ada0e5f00d3edf0b58a3726b2be049eb485c77cf615d1",
+      "after_sha256": "37cc6622bbe037c9f3cb82cfdea268ce8813dccaa2b87ce1eaad64db34f44597"
+    },
+    {
+      "path": "skills/malware-analysis/SKILL.md",
+      "before_sha256": "4b62b8283d60084fd58f87442d9ac283b26b19e244b71d50ceee699b4353afe1",
+      "after_sha256": "126d3ad453dde1a5466f6e5dc7251cf235ce5c8532dcda372ccad7815af05454"
+    },
+    {
+      "path": "skills/malware-analysis/references/anti-analysis-techniques.md",
+      "before_sha256": "27bbda99e9cac6ef6945ff5fedfc3b705cafc8ad9e3a4a6ef3e5e033221ccd2b",
+      "after_sha256": "5ee0f3e863ae806cbd75279d8858972501aa04f011619843156efd3e2dd2bd3c"
+    },
+    {
+      "path": "skills/mobile-reverse/SKILL.md",
+      "before_sha256": "b98b526522ba37b64f20ad763dd5992f42884aa34e30e5cc2f73e7a6a86881f5",
+      "after_sha256": "2d180d6b9423f4814a0e075e2f9f6c55c30642662d2ed0f7e247b49488baef24"
+    },
+    {
+      "path": "skills/ops/IDENTITY.md",
+      "before_sha256": "b52a9980a076d01a16bd5f71e9d0cfc2be016b435274b7c38c4ebe97b7b29e46",
+      "after_sha256": "2cf2e1165ed9c5d8aab96a5d46832aaaaf9b5840b6b50e40b37bede91dcf087b"
+    },
+    {
+      "path": "skills/ops/README.md",
+      "before_sha256": "ee4917b76c75d85a7592c1f13b732a0bd3eeee0afd10ec833b69822e1acea931",
+      "after_sha256": "b00b6db84682c1263cef04c2ca155132590a133c533186b588b3c9c49ffbc45a"
+    },
+    {
+      "path": "skills/ops/analysis-blindspot-cookbook.md",
+      "before_sha256": "9f2f1eec0c82d07687191b10861293d836f69583139252cf755fff88dc87d334",
+      "after_sha256": "842482f32d585556baffd492e2296e151e31ded5c86c83e7ec5bbd4b209cca5a"
+    },
+    {
+      "path": "skills/ops/analysis-decision-framework.md",
+      "before_sha256": "3566c27ba943180b77d75b43d5bd4614eac7026b845dff9889770f72b0aca5c6",
+      "after_sha256": "0e7e0e8bfe9fe6da42c1ed8ff95d6c1b1c47600304fdccbf4c8f2243bee3566d"
+    },
+    {
+      "path": "skills/ops/role-map.md",
+      "before_sha256": "6a61ccde45b0ace7df586f8678ec9a675347e40f26e9ca1f3321fbba444451e3",
+      "after_sha256": "acc03d6587d7b29fa10046a83003293baab965e7d9eb75ecc523dc1dfd68299c"
+    },
+    {
+      "path": "skills/ops/sandbox-profile.md",
+      "before_sha256": "2d0b9ce7e1fa5833b741ecf66e6ab71b2f40d9e7c994891973ecac300c8f04fa",
+      "after_sha256": "317bfa567cf09b350df50fd3d947f93dabfe6959efda5f9ddf957b7faf919292"
+    },
+    {
+      "path": "skills/ops/scope-contract.md",
+      "before_sha256": "cf7e170d6796155e43b59bf153c02355852bb414bd0b7d04cd7e3f8bde9cfec0",
+      "after_sha256": "ca868817408a6876e30ca72160e730e352ed5a286b241724044fe490d06835cd"
+    },
+    {
+      "path": "skills/ops/skill-supply-chain.md",
+      "before_sha256": "927f3b6a758be75c22259ab9639c13e57178f6ad65866508586a0367001e698e",
+      "after_sha256": "1ab8c474fe2447b04caf4a725c908e5003c40552d35951ac5a6ca62d505ac873"
+    },
+    {
+      "path": "skills/ot-ics/SKILL.md",
+      "before_sha256": "81bf7ff97d1e0d446ec262a2fed726e52abe3cce88e07c01ce31afcd0061bc9e",
+      "after_sha256": "856aa204a41a9f416f30b36111156c50c0c9362d74ae8d3dd5f9025e1cf2fcde"
+    },
+    {
+      "path": "skills/ot-ics/references/ot-safe-assessment.md",
+      "before_sha256": "0c9eb6ea4d0a8116c813fd0fa9a3c914ba446c6500c674ea2bcf08955bd4edf3",
+      "after_sha256": "a2761ed713e473f7a761cda896c4d9a49ac9d6243bae8a8f24c5d4cf0e3c0f5e"
+    },
+    {
+      "path": "skills/patch-diff-exploit/SKILL.md",
+      "before_sha256": "b010987e97733c3f218700f45e283c916ee7af925e8ce216320c503006c8bcf7",
+      "after_sha256": "78a10a681aa6da53916a520c359c68d38227bfd5b65a488d8609fd6bc973f77f"
+    },
+    {
+      "path": "skills/patch-diff-exploit/references/root-cause-and-poc.md",
+      "before_sha256": "9fee53c914412252e4a61c8183a0471c0451be062f984df559ee25af183ccf5a",
+      "after_sha256": "86b24d8aaae63ac453ac7025a09e2741a21b6881742c7bda22fa982111e6ad5a"
+    },
+    {
+      "path": "skills/pentest-tools/SKILL.md",
+      "before_sha256": "5bab5fe16593998862c763959ae6643e1bf81ed8d75bfa924f42c2aabd1170c9",
+      "after_sha256": "47407475ef108aec0447669cd121fe8b0081db8d5b3df092ecf0a5e108bf230f"
+    },
+    {
+      "path": "skills/pentest-tools/references/pentest-ai-agents-matrix.md",
+      "before_sha256": "caebe2d2b65825d7e2c3298cffdad96eb66c6a273740653c97a85d99bf19a9bb",
+      "after_sha256": "9567d52214c666732a5b98c22410b204775c112a692d0209cce06a4c8bcc6704"
+    },
+    {
+      "path": "skills/pentest-tools/references/pentest-loop.md",
+      "before_sha256": "dcbaccf3318fd968058639b2de4f435a5b9e8f1878b0b819c0f7dfe359aa1af6",
+      "after_sha256": "9f27a7cd54e2374a777133dce7cb0c4cc489d5456ab82465636bdc6cb4f2d8c7"
+    },
+    {
+      "path": "skills/pentest-tools/references/recon-pipeline.md",
+      "before_sha256": "bd3e0183e381a77adcc95b021e477f248212384a9679723427b6090bbe23e4b5",
+      "after_sha256": "fde594f1d08751898e5a77ab56d0f1aa8d29cf8e8cfbc2ee1a7ac85d753d675e"
+    },
+    {
+      "path": "skills/pentest-tools/src-hunter/SKILL.md",
+      "before_sha256": "1819d01dce004deeea66217d9e2aeda7e5cead3ff3ecbd5cb77db1844b34741a",
+      "after_sha256": "0002b3e5c15405cd8283986e8dea2edfaf3b43321a59c09212330f67ee3656a0"
+    },
+    {
+      "path": "skills/pentest-tools/src-hunter/references/dictionaries/chinese-srcfingerprints.md",
+      "before_sha256": "b029599c86b9a69c93eae8cd97bb8217a95ce10267bcb273fbf48b92827e79b6",
+      "after_sha256": "128c169f7a58b3b40e7be615661dc0aa14de6fc253c3762f59a818972a4d4cb7"
+    },
+    {
+      "path": "skills/pentest-tools/src-hunter/references/dictionaries/default-credentials-cn.md",
+      "before_sha256": "65cbf20d7613944358e365152b3bc40cd8c8a0256411c9e464717ad4146e5d9f",
+      "after_sha256": "ae6a7464693becfb8d430fc717342bfed22674b925373318b2c02ddaf3b36ca2"
+    },
+    {
+      "path": "skills/pentest-tools/templates/scope.md",
+      "before_sha256": "98209d49af001151050594dcbb069b7c9d7612e5ae3227d9aca4d66e7c4db1fe",
+      "after_sha256": "0b5ced0d260974c6ad82578dd3e20267d9e4d18d51fa3d393e7027c56cd51880"
+    },
+    {
+      "path": "skills/protocol-reverse/SKILL.md",
+      "before_sha256": "f8408273d7ba4177ed92f838940211d8ba2378a2c89d0efd2a8e33a35d1079da",
+      "after_sha256": "cb300deee9150425a2fdcd9293626ab6472e4b22180bedb37b75e59364c6562a"
+    },
+    {
+      "path": "skills/protocol-reverse/references/protocol-workflow.md",
+      "before_sha256": "f306d29c2121fbdad5ac12bd19c102f68337b4c0dda25daecc3c331abe63b2f6",
+      "after_sha256": "1d4fa9347ff7763906d0826a4c83d69e1810a70e9797faf9414cd086d9a8ae53"
+    },
+    {
+      "path": "skills/pwn-chain/SKILL.md",
+      "before_sha256": "112df259349791cfde9019e0466258da87df64842ebf2825949f5aadf0a496d2",
+      "after_sha256": "73821fad376b6b4d45402baf9575cbbb045c0f09ed6e57c8f810eb681341148b"
+    },
+    {
+      "path": "skills/radare2/SKILL.md",
+      "before_sha256": "850c50bae1d59bfcf732f3f452bd19baefac73870a76c95a3aac6e89a4bdffe8",
+      "after_sha256": "7809d47c283b775e4d1e8fdd87b43b0d950651e5be075af40c5d4c0ee8c1e993"
+    },
+    {
+      "path": "skills/radio-sdr/SKILL.md",
+      "before_sha256": "2bd539bcea3cc477b15e2583634aff9f9497cd55d826443960979e945d4cad07",
+      "after_sha256": "bc11efd8c1a71c8710c17d3dfb14dd3e64ad0ea1ecebf57b791bbc7f9708295f"
+    },
+    {
+      "path": "skills/radio-sdr/references/sdr-lab-rules.md",
+      "before_sha256": "74a8e9a7a4c8b62bae47963cd2d34ed6e0e150c327e0b9712ba17189eff10d6e",
+      "after_sha256": "c58d33376b59fceecc3b5ba81dc9fe148f72e9f72f9f4fc65aa279a4944740ae"
+    },
+    {
+      "path": "skills/references/community-security-skills.md",
+      "before_sha256": "21f980cc0105917f52a4377a89b7aa702589a90b225d28f97b9be0a7bbd50e04",
+      "after_sha256": "db45157ff83cdff2c1a6703155363c9a963b0221ee044e182c2999349f1bbfd7"
+    },
+    {
+      "path": "skills/reverse-engineering/SKILL.md",
+      "before_sha256": "7128b8445c61d41917eb28eb56c24c8ca2a3518b8b5b46c83137bf5e0b4935af",
+      "after_sha256": "2948a385a67fb5d26e1f6587dcdc0c346353d529e6a45272352273b8ab238926"
+    },
+    {
+      "path": "skills/reverse-engineering/anti-analysis.md",
+      "before_sha256": "338417bde3a4473cf0b8238d7d32b5895fb98a25625776bf83752c3fb9844b9e",
+      "after_sha256": "7fe363b3841e43d29376650dfc510355678fc2496b82591614057d905757ee97"
+    },
+    {
+      "path": "skills/reverse-engineering/references/nonpe-format-cookbook.md",
+      "before_sha256": "6e5fd5f6cdef266ff0c5951d6cdddb9c4711610e0372f269425796f36c36c5ad",
+      "after_sha256": "5fd83640f898a873eb93b53e07a4a05ae450edb65364f8394df6c6ab3c6f0be5"
+    },
+    {
+      "path": "skills/reverse-engineering/references/re-agent-workflow.md",
+      "before_sha256": "b94ab671a3950b9256996e15255a4eb60b8da1d202948511248615c5d4114b7b",
+      "after_sha256": "ebe0dff44ce648d20d0033965be32405df8201ef334ddf147bb52dffbebec679"
+    },
+    {
+      "path": "skills/routing.md",
+      "before_sha256": "4e6b76b1f34e3b8c44597157289ecd312cfbc2b80ca3847342e2a58d55065050",
+      "after_sha256": "4acb740773974a3b3a75fc4b977be44327d230c11bf3afa35e05d302fc398377"
+    },
+    {
+      "path": "skills/routing_zh.md",
+      "before_sha256": "a1a1d7593a6aea770f0d6905c5763ca544610071c6de93081b49c8ded1359ea3",
+      "after_sha256": "3ec36eb2519d6ed922e599aa772f95556a6b448ac726f8d01671787d0356ceb1"
+    },
+    {
+      "path": "skills/scripts/bootstrap-manifest.json",
+      "before_sha256": "8fb4fc5a08e3e7e937f80867b3f4b54232c05ee500d1703206c0135a93d43ed8",
+      "after_sha256": "a597bd0edb8d369a9302d2b2f3ee0ddd68c512a32f38bbe42eb0e51a6c0c002c"
+    },
+    {
+      "path": "skills/scripts/bootstrap-reverse.ps1",
+      "before_sha256": "784ed03f78774bd1c5b9712424f1847fc60a3c0e355c3ada6791f6140bffd28d",
+      "after_sha256": "b225012e0f0e39004a414d38e2b45420eaaae8f195c10ddef34e1118e297d096"
+    },
+    {
+      "path": "skills/scripts/bootstrap-reverse.sh",
+      "before_sha256": "325fc1359a8b345fa8b79ad84ea3d33388ac3e69b77de2cb231eb3a2150ae690",
+      "after_sha256": "b9056c05e360cbc543ab0555e03560f03a966a146181dd206f97f624b2d2e394"
+    },
+    {
+      "path": "skills/scripts/case-guard.ps1",
+      "before_sha256": "543652feb14345052c19911babba9e0130c23be7cfa008fae49ebb50f6e0d9cf",
+      "after_sha256": "2d9a071559340a5d2d6e15e6e91784c882ab6fd7a682076a7068a21ce9cf57cf"
+    },
+    {
+      "path": "skills/scripts/case-guard.sh",
+      "before_sha256": "fb1116b1ecaeb84fe59bc909bea1bc37e67a3ec6b8c6d32419d3c007195805e1",
+      "after_sha256": "1e500bd1d3dc0184b2ea78e9fc0a796d103093e0ea9288158785e0d9adecb37c"
+    },
+    {
+      "path": "skills/scripts/case-init.ps1",
+      "before_sha256": "c386aeba66b9f569b6fd3747212ffbe8536946ffc7e64f9ca677e3dd487c2d6c",
+      "after_sha256": "b079716d0b8c2ea0dec6caccb8a1615c68977ca7a89f8434ffd10a64c105eaf6"
+    },
+    {
+      "path": "skills/scripts/case-init.sh",
+      "before_sha256": "8875731f69bf78d6d28ad9fb28724029c3d6039c84866f5ce254da71830db620",
+      "after_sha256": "4b6db2624e66f0d8e091e6209acf41afdc2a7455e8c2a80af676355f065b4584"
+    },
+    {
+      "path": "skills/scripts/case-policy.py",
+      "before_sha256": null,
+      "after_sha256": "e66fd58dcc4073884f81dd486e74c996217f79f95b27e3121178d2c4472d63ea"
+    },
+    {
+      "path": "skills/scripts/lib/ToolDiscovery.ps1",
+      "before_sha256": "93b8e5f910c826b2196313529738b45e11ea974bd577f22c8a4d2ff8ec089171",
+      "after_sha256": "162a352eaddabcb0490dd8df7e0b407c862fb4476446ab3d70181d9be86b492e"
+    },
+    {
+      "path": "skills/scripts/refresh-tool-index.sh",
+      "before_sha256": "2e7808833ad64388128fd6b0b96b28d1a6ee0b2b77827c9a3377e51c5a18ef05",
+      "after_sha256": "d2e8401d24b03061e90e2b46c0cef223ff6c8bc2e0a323ab666e4f19e9abf705"
+    },
+    {
+      "path": "skills/scripts/shared-apktool.py",
+      "before_sha256": null,
+      "after_sha256": "7bcd760791bd877a8c905078ea5099cb3a01ed3086640eeff4fb1d660d7f0b17"
+    },
+    {
+      "path": "skills/scripts/shared-tools/apktool",
+      "before_sha256": null,
+      "after_sha256": "c90a58a5661bca3f4a65e257dbb58e9a34c586e857ad472eb1033640971c796b"
+    },
+    {
+      "path": "skills/scripts/test-bash-workflow.sh",
+      "before_sha256": "6286551c6c088f23d4f5a811093e693555a377ec5f8f8aff211c6af4320800c6",
+      "after_sha256": "5f2ab92b56576f1850f49c4815bad5d712f6a2c023c12bc543c999d0bd5b79e0"
+    },
+    {
+      "path": "skills/scripts/test-p0-friction.ps1",
+      "before_sha256": "1f12f58cec906edbb106c5af3f25adc4e7d487db8542cec773cd570b86bb5ce6",
+      "after_sha256": "33fcda8f611429e512b58b664f3f74ad45e9b7d452f88aaa689fa7d880dee529"
+    },
+    {
+      "path": "skills/scripts/verify-repository-security.py",
+      "before_sha256": "79e57dce243b089a856f547c5cd0399c085c53610d364ebd6afa2d9088ebda15",
+      "after_sha256": "232d148755504c9e9eb6b039920cfaf275e99af60cc64580638a87957c7d6006"
+    },
+    {
+      "path": "skills/scripts/verify-routing-coherence.ps1",
+      "before_sha256": "9a3cd6185403e44c376cbc08742ed5b81683264cec50df45fdf81699fa627482",
+      "after_sha256": "1d9fe2ccbdfda8a234f8a19a00c53ae7665f7cbac7edf02bf421f0d3042c529b"
+    },
+    {
+      "path": "skills/supply-chain-security/SKILL.md",
+      "before_sha256": "21071161959f58aadfec2a0c6ccb4bdec6837af3df34fcaa988c7e6ccae42a33",
+      "after_sha256": "9388371fc0808978b6abe7d144b7f3c1e3a58989d2442be277adbcd47864744d"
+    },
+    {
+      "path": "skills/thick-client/SKILL.md",
+      "before_sha256": "714f7e2499b52b2f39a9973fbe6aafa2691454c3f36c7a3374b667aa25b2bfb5",
+      "after_sha256": "e0cae9f7902a631d6f12ed81702b6a68dfd697ab3ff3afdcba68f6bd3c63f3db"
+    },
+    {
+      "path": "skills/thick-client/references/thick-client-checklist.md",
+      "before_sha256": "c9e593a932ffa3f45b5a183ca9c0f0852a607ca69dd44589bb73900c12e56682",
+      "after_sha256": "a30fd39f822f5a6384894c62361b8bc2b11700ab011328238d5f6a766f8f4d7e"
+    },
+    {
+      "path": "skills/threat-hunting/SKILL.md",
+      "before_sha256": "b14ecc481830186bd8780e529f57d64d8e6bb6568df3b2fdc58b3b1c7e2b01c9",
+      "after_sha256": "306b6683e87723b01943f97cbefef5cd77b9beb7ab40b316629043ce53517684"
+    },
+    {
+      "path": "skills/threat-hunting/references/hunting-loop.md",
+      "before_sha256": "dc240430b3f5574b1852125940848efa459af069f90c5d0c29aed8eba4d1252a",
+      "after_sha256": "d578600ce1bafd1e5f141845e08832820bab550aeeece679e7d2bcf2e10c880a"
+    },
+    {
+      "path": "skills/threat-intelligence/SKILL.md",
+      "before_sha256": "dddfe7fd828f7602fa6d5db60e11ef2ceb77bc97e56fba5c49c4053a2fe08a27",
+      "after_sha256": "17d6ed9a8439599f510e9712501dc88e30a4f17a628118d179cb349d18e8852d"
+    },
+    {
+      "path": "skills/threat-intelligence/references/x-public-intelligence.md",
+      "before_sha256": "ee26ab99963600c4ad8e5684bd28cc1adb2b4f9151bbb69040a34ca2f9d69708",
+      "after_sha256": "e9ab2d7bdf96cfd7cc2f768541e5f7b1fc383f8966912e2ab4990362fbb38516"
+    },
+    {
+      "path": "skills/wifi-wireless/SKILL.md",
+      "before_sha256": "f73acb19e6e002450956ecbc90261d28081dcce85eaee8ae6c4568a9c92def22",
+      "after_sha256": "384aaed460acc0f17ce65546e5f41f7e2a8e27f7729d0789d998b83c90b103b3"
+    },
+    {
+      "path": "skills/wifi-wireless/references/wireless-lab-rules.md",
+      "before_sha256": "352cf65ea6fd0c1d959749da7c0d0bfe32a1a698d92c7d44877c6f94f15a5dae",
+      "after_sha256": "f14f1682e242e74f1911c5413d3c488509962ff86e7ee64640001c811f0a03b0"
+    },
+    {
+      "path": "skills/windows-ad/SKILL.md",
+      "before_sha256": "5670e104212f7ca2b86bd7585df70e3850cd163fc5faed586f4412c88691cc5c",
+      "after_sha256": "2e329ea4caf507eb58a70390eb919f7e30bc94340d3c1e177caf22bcec80922d"
+    },
+    {
+      "path": "skills/windows-ad/references/ad-attack-paths.md",
+      "before_sha256": "effab5e97278f30d54285372d9b2e76678665645b732b5772428275042cc12bc",
+      "after_sha256": "dcde94f785bbaf885e2e8817fa885394b3fdb6b7f4d72ee7b30b7710042589bf"
+    }
+  ],
+  "shared_apktool": {
+    "provider": "apktool",
+    "legacy_fallback": false,
+    "changed_files": [
+      "kali/scripts/bootstrap-manifest.json",
+      "kali/scripts/bootstrap-reverse.sh",
+      "kali/scripts/lib/tool-discovery.sh",
+      "skills/SKILL.md",
+      "skills/apk-reverse/SKILL.md",
+      "skills/apk-reverse/scripts/decode.sh",
+      "skills/apk-reverse/scripts/rebuild-sign-install.sh",
+      "skills/mobile-reverse/SKILL.md",
+      "skills/scripts/bootstrap-manifest.json",
+      "skills/scripts/bootstrap-reverse.ps1",
+      "skills/scripts/bootstrap-reverse.sh",
+      "skills/scripts/lib/ToolDiscovery.ps1",
+      "skills/scripts/refresh-tool-index.sh",
+      "skills/scripts/shared-apktool.py",
+      "skills/scripts/shared-tools/apktool",
+      "skills/apk-reverse/scripts/decode.ps1",
+      "skills/apk-reverse/scripts/rebuild-sign-install.ps1"
+    ]
+  },
+  "project_license_gate": false,
+  "scope_denials_enforced": true
+}

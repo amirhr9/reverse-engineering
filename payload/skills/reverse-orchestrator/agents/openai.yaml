@@ -1,0 +1,14 @@
+interface:
+  display_name: Reverse Engineering Orchestrator
+  short_description: Coordinate reverse analysis, APK tools and Android QA
+  default_prompt: Use $reverse-orchestrator to analyze this project, coordinate the
+    specialist skills, and produce a verified report with evidence.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
